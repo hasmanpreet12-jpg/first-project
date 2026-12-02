@@ -1,0 +1,3188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BBGH Hostel App — Bibi Bhani Girls Hostel (BBSBEC)</title>
+    <style>
+        /* =====================================================================
+           1. DESIGN TOKENS & EMBEDDED RESPONSIVE STYLESHEET
+           ===================================================================== */
+        :root {
+            --navy: #0f294a;
+            --navy-dark: #09192e;
+            --navy-mid: #1a3f6f;
+            --amber: #d97706;
+            --amber-light: #fef3c7;
+            --emerald: #059669;
+            --emerald-dark: #047857;
+            --emerald-light: #d1fae5;
+            --rose: #e11d48;
+            --rose-light: #ffe4e6;
+            --blue: #2563eb;
+            --blue-light: #dbeafe;
+            --indigo: #4f46e5;
+            --indigo-light: #e0e7ff;
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --surface-alt: #f8fafc;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 26px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.16);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           2. HEADER, BUTTONS, SEGMENTED CONTROLS & LAYOUT
+           ===================================================================== */
+        .app-header {
+            background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-mid) 100%);
+            color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            box-shadow: 0 4px 18px rgba(9, 25, 46, 0.25);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        @media (min-width: 1024px) {
+            .header-inner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                padding: 14px 24px;
+            }
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 14px;
+            color: #fbbf24;
+            flex-shrink: 0;
+        }
+
+        .brand-title-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .brand-title {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+        }
+
+        @media (min-width: 640px) {
+            .brand-title {
+                font-size: 19px;
+            }
+        }
+
+        .badge-pwa {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.22);
+            color: #a7f3d0;
+            border: 1px solid rgba(52, 211, 153, 0.45);
+        }
+
+        .brand-subtitle {
+            margin: 2px 0 0;
+            font-size: 12px;
+            color: #cbd5e1;
+        }
+
+        .header-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .segmented-group {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(2, 6, 23, 0.55);
+            padding: 4px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+
+        .seg-btn {
+            border: none;
+            background: transparent;
+            color: #cbd5e1;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 7px 11px;
+            border-radius: 9px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.16s ease;
+        }
+
+        .seg-btn:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .seg-btn.active {
+            background: #ffffff;
+            color: var(--navy);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        }
+
+        .seg-btn.store-btn {
+            color: #fcd34d;
+        }
+
+        .seg-btn.store-btn.active {
+            background: #fbbf24;
+            color: #0f172a;
+        }
+
+        .count-pill {
+            background: var(--rose);
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 12px;
+            padding: 9px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: transform 0.12s ease, background-color 0.16s ease, opacity 0.16s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-ghost-light {
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-ghost-light:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-emerald {
+            background: var(--emerald);
+            color: #ffffff;
+            box-shadow: 0 3px 10px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-emerald:hover {
+            background: var(--emerald-dark);
+        }
+
+        .btn-navy {
+            background: var(--navy);
+            color: #ffffff;
+        }
+
+        .btn-navy:hover {
+            background: var(--navy-mid);
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #ffffff;
+        }
+
+        .btn-amber:hover {
+            background: #b45309;
+        }
+
+        .btn-rose {
+            background: var(--rose);
+            color: #ffffff;
+        }
+
+        .btn-rose:hover {
+            background: #be123c;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            color: var(--text);
+            border: 1px solid #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: var(--surface-alt);
+        }
+
+        /* =====================================================================
+           3. MAIN SHELL, GEOFENCE BANNER, CARDS, GRIDS, TABLES & MODALS
+           ===================================================================== */
+        .main-shell {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 18px 16px 96px;
+        }
+
+        @media (min-width: 768px) {
+            .main-shell {
+                padding: 24px 24px 48px;
+            }
+        }
+
+        .stack-lg {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 18px;
+        }
+
+        @media (min-width: 640px) {
+            .card {
+                padding: 22px;
+            }
+        }
+
+        .card-title {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-sub {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .geofence-banner {
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            border: 1px solid #a7f3d0;
+            background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 65%, #f0fdf4 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .geofence-banner.outside {
+            border-color: #fecdd3;
+            background: linear-gradient(90deg, #fff1f2 0%, #ffffff 65%, #fff5f5 100%);
+        }
+
+        @media (min-width: 1024px) {
+            .geofence-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .geofence-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .geofence-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--emerald);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .geofence-banner.outside .geofence-icon {
+            background: var(--rose);
+        }
+
+        .geofence-metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .metric-box {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 8px 12px;
+            min-width: 112px;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .metric-val {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--text);
+            margin-top: 2px;
+        }
+
+        .profile-row {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        @media (min-width: 768px) {
+            .profile-row {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .profile-identity {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .chip-navy { background: var(--blue-light); color: var(--navy); border-color: #bfdbfe; }
+        .chip-emerald { background: var(--emerald-light); color: var(--emerald-dark); border-color: #a7f3d0; }
+        .chip-rose { background: var(--rose-light); color: #9f1239; border-color: #fecdd3; }
+        .chip-amber { background: var(--amber-light); color: #92400e; border-color: #fde68a; }
+        .chip-indigo { background: var(--indigo-light); color: #3730a3; border-color: #c7d2fe; }
+        .chip-slate { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+
+        .desktop-tabs {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-tabs {
+                display: grid;
+                grid-template-columns: repeat(6, 1fr);
+                gap: 8px;
+                background: #e2e8f0;
+                padding: 6px;
+                border-radius: 16px;
+            }
+        }
+
+        .warden-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            background: #e2e8f0;
+            padding: 6px;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .warden-tabs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .warden-tabs {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .tab-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--navy);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        @media (min-width: 1024px) {
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        @media (min-width: 768px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        @media (min-width: 1024px) {
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .kpi-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .kpi-value {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text);
+            margin: 4px 0 2px;
+        }
+
+        .kpi-note {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .meal-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            background: var(--surface);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .meal-card.done {
+            background: #f0fdf4;
+            border-color: #86efac;
+        }
+
+        .meal-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .meal-price {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .menu-box {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .form-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #334155;
+        }
+
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 11px;
+            border: 1px solid #cbd5e1;
+            background: var(--surface-alt);
+            color: var(--text);
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: 2px solid var(--navy);
+            outline-offset: 1px;
+            background: #ffffff;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: #ffffff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 11px 14px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 11px 14px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .log-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+        }
+
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 35;
+            background: rgba(255, 255, 255, 0.97);
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            padding: 6px 2px;
+            box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-bottom-nav {
+                display: none;
+            }
+        }
+
+        .mnav-btn {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            padding: 6px 2px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .mnav-btn.active {
+            color: var(--navy);
+            background: var(--blue-light);
+            font-weight: 800;
+        }
+
+        .toast-bar {
+            position: fixed;
+            top: 76px;
+            right: 16px;
+            z-index: 60;
+            max-width: 380px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            background: var(--navy-dark);
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+            border-left: 4px solid #34d399;
+        }
+
+        .toast-bar.error { border-left-color: #fb7185; }
+        .toast-bar.warning { border-left-color: #fbbf24; }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(15, 23, 42, 0.68);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            width: 100%;
+            max-width: 520px;
+            padding: 22px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-card.wide {
+            max-width: 820px;
+        }
+
+        .store-mockup {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            background: var(--surface-alt);
+        }
+
+        .app-footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            padding: 18px 16px 8px;
+        }
+    </style>
+</head>
+<body>
+    <!-- =====================================================================
+         1. HEADER BAR
+         ===================================================================== -->
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand-box">
+                <div class="brand-emblem">BBGH</div>
+                <div>
+                    <div class="brand-title-row">
+                        <h1 class="brand-title">BBGH Hostel App</h1>
+                        <span class="badge-pwa">BBSBEC • 150m Geofence</span>
+                    </div>
+                    <p class="brand-subtitle">Bibi Bhani Girls Hostel • Baba Banda Singh Bahadur Engineering College (BBSBEC), Fatehgarh Sahib</p>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <div class="segmented-group" role="tablist" aria-label="Portal View Switcher">
+                    <button id="btn-view-student" type="button" class="seg-btn active" onclick="requestRoleView('student')">Student App</button>
+                    <button id="btn-view-warden" type="button" class="seg-btn" onclick="requestRoleView('warden')">
+                        Warden App <span id="warden-pending-badge" class="count-pill">0</span>
+                    </button>
+                    <button id="btn-view-store" type="button" class="seg-btn store-btn" onclick="switchPortalView('store')">Play Store &amp; App Store</button>
+                </div>
+
+                <button type="button" class="btn btn-ghost-light" onclick="openAuthModal(null, 'Switch Student / Warden Account')">
+                    <span id="header-session-label">Simranpreet (STUDENT)</span>
+                    <span>▾</span>
+                </button>
+
+                <button type="button" class="btn btn-emerald" onclick="openInstallModal()">Install App</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Status Toast -->
+    <div id="toast-bar" class="toast-bar hidden" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         2. MAIN SHELL
+         ===================================================================== -->
+    <main class="main-shell stack-lg">
+        <!-- Live Haversine Geofence Status & Location Selector -->
+        <section id="geofence-banner" class="geofence-banner">
+            <div class="geofence-left">
+                <div id="geofence-badge-icon" class="geofence-icon">IN</div>
+                <div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                        <strong id="geofence-status-title" style="font-size:15px; color:#065f46;">Inside Hostel Perimeter — Check-Ins Unlocked</strong>
+                        <span class="chip chip-slate font-mono">30.6311° N, 76.4044° E • Radius: 150m</span>
+                    </div>
+                    <p id="geofence-status-desc" style="margin:4px 0 8px; font-size:12px; color:#334155;">
+                        Location verified within Bibi Bhani Girls Hostel boundary. Attendance, 3-meal mess check-in, and return check-in are active.
+                    </p>
+                    <div class="segmented-group" style="background:#e2e8f0; border-color:#cbd5e1;">
+                        <button id="loc-btn-inside" type="button" class="seg-btn active" onclick="setLocationMode('inside')">Inside Hostel (24m)</button>
+                        <button id="loc-btn-outside" type="button" class="seg-btn" onclick="setLocationMode('outside')">Outside / Market (1.5km)</button>
+                        <button id="loc-btn-real" type="button" class="seg-btn" onclick="setLocationMode('real')">Real GPS</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="geofence-metrics">
+                <div class="metric-box">
+                    <div class="metric-label">Live Distance</div>
+                    <div id="metric-distance" class="metric-val font-mono">24m</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Current Coords</div>
+                    <div id="metric-coords" class="metric-val font-mono" style="font-size:12px;">30.6313° N, 76.4046° E</div>
+                </div>
+                <div class="metric-box">
+                    <div class="metric-label">Hostel Clock</div>
+                    <div id="metric-clock" class="metric-val font-mono">--:--:--</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             VIEW A: STUDENT PORTAL (6 TABS)
+             ================================================================= -->
+        <div id="view-student" class="stack-lg">
+            <section class="card">
+                <div class="profile-row">
+                    <div class="profile-identity">
+                        <div id="student-avatar" class="avatar-circle">SK</div>
+                        <div>
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                                <h2 id="student-name" style="margin:0; font-size:18px; font-weight:800;">Simranpreet Kaur</h2>
+                                <span id="student-roll" class="chip chip-navy font-mono">Roll No: 2304112</span>
+                                <span id="student-presence" class="chip chip-emerald">In Hostel</span>
+                                <span class="chip chip-indigo">Row-Scoped Session</span>
+                            </div>
+                            <p id="student-meta" class="card-sub">B.Tech CSE (3rd Year) • <strong>Room 204, Second Floor</strong> • Bibi Bhani Girls Hostel, BBSBEC</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                        <button type="button" class="btn btn-outline" onclick="openStoreModal()">Play / App Store Preview</button>
+                        <button type="button" class="btn btn-outline" onclick="resetDemoData()">Reset Demo</button>
+                    </div>
+                </div>
+            </section>
+
+            <nav class="desktop-tabs" aria-label="Student Portal Sections">
+                <button id="tab-attendance" type="button" class="tab-btn active" onclick="switchStudentTab('attendance')">Hostel Attendance</button>
+                <button id="tab-mess" type="button" class="tab-btn" onclick="switchStudentTab('mess')">Mess &amp; Charges</button>
+                <button id="tab-outpass" type="button" class="tab-btn" onclick="switchStudentTab('outpass')">Going Out (Gate Pass)</button>
+                <button id="tab-homeleave" type="button" class="tab-btn" onclick="switchStudentTab('homeleave')">Home Leave</button>
+                <button id="tab-notices" type="button" class="tab-btn" onclick="switchStudentTab('notices')">Notices &amp; FIR/Apps</button>
+                <button id="tab-security" type="button" class="tab-btn" onclick="switchStudentTab('security')">Security &amp; Rules</button>
+            </nav>
+
+            <!-- TAB 1: HOSTEL ATTENDANCE -->
+            <section id="panel-attendance" class="grid-2">
+                <div class="card">
+                    <h3 class="card-title">Daily Roll Call Check-In</h3>
+                    <p class="card-sub">Attendance is permitted only when inside the 150m radius of Bibi Bhani Girls Hostel.</p>
+
+                    <div style="margin-top:16px; padding:16px; border-radius:14px; border:1px solid var(--border); background:var(--surface-alt);">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+                            <span style="font-size:12px; font-weight:800; color:#334155;">Today's Roll Call Status</span>
+                            <span id="today-att-badge" class="chip chip-amber">Not Marked Yet</span>
+                        </div>
+                        <p id="today-att-detail" style="margin:0 0 14px; font-size:12px; color:var(--text-muted);">
+                            Click below while inside Bibi Bhani Girls Hostel to commit your roll call record.
+                        </p>
+                        <button id="btn-mark-attendance" type="button" class="btn btn-emerald" style="width:100%; padding:12px 16px; font-size:13px;" onclick="handleMarkAttendance()">
+                            Mark My Hostel Attendance Now
+                        </button>
+                    </div>
+
+                    <div class="grid-3" style="margin-top:16px;">
+                        <div class="kpi-card">
+                            <div class="metric-label">Present Days</div>
+                            <div id="stat-att-present" class="kpi-value">20</div>
+                            <div class="kpi-note">Monthly Roll Call</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Geofence Limit</div>
+                            <div class="kpi-value">150m</div>
+                            <div class="kpi-note">BBGH Coordinates</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Record Integrity</div>
+                            <div class="kpi-value" style="color:var(--emerald);">Locked</div>
+                            <div class="kpi-note">Immutable after mark</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+                        <h3 class="card-title">Attendance Log &amp; History</h3>
+                        <span class="chip chip-emerald">Immutable GPS Records</span>
+                    </div>
+                    <div id="attendance-history-list" style="display:flex; flex-direction:column; gap:10px; max-height:380px; overflow-y:auto;"></div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MESS & CHARGES (3 MEALS A DAY) -->
+            <section id="panel-mess" class="hidden stack-lg">
+                <div class="grid-4">
+                    <div class="kpi-card">
+                        <div class="metric-label">Consumed Meals Bill</div>
+                        <div id="mess-meals-cost" class="kpi-value">₹0</div>
+                        <div id="mess-meals-count-note" class="kpi-note">B: ₹45 • L: ₹70 • D: ₹65</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="metric-label">Establishment Fee</div>
+                        <div id="mess-est-fee" class="kpi-value">₹500</div>
+                        <div class="kpi-note">Fixed Monthly Mess Charge</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="metric-label">Total Payable Bill</div>
+                        <div id="mess-total-bill" class="kpi-value" style="color:var(--navy);">₹500</div>
+                        <div class="kpi-note">Meals + Establishment Fee</div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="metric-label">Mess Rebate Saved</div>
+                        <div id="mess-rebate-saved" class="kpi-value" style="color:var(--emerald);">₹0</div>
+                        <div class="kpi-note">From unconsumed meals</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:14px;">
+                        <div>
+                            <h3 class="card-title">Today's 3-Meal Geofenced Mess Check-In</h3>
+                            <p class="card-sub">Breakfast (7:30–9:30 AM, ₹45), Lunch (12:30–2:30 PM, ₹70), and Dinner (7:30–9:30 PM, ₹65) inside the 150m perimeter.</p>
+                        </div>
+                        <span id="today-meals-summary-chip" class="chip chip-amber">0 / 3 Meals Marked Today</span>
+                    </div>
+                    <div id="mess-meals-grid" class="grid-3"></div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                        <div>
+                            <h3 class="card-title">Daily Meal &amp; Mess Charges Ledger</h3>
+                            <p class="card-sub">B = Breakfast (₹45), L = Lunch (₹70), D = Dinner (₹65). Recorded entries are locked.</p>
+                        </div>
+                        <span class="chip chip-slate">Monthly Ledger</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Breakfast (₹45)</th>
+                                    <th>Lunch (₹70)</th>
+                                    <th>Dinner (₹65)</th>
+                                    <th>Day Charges</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mess-ledger-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: GOING OUT (GATE PASS) -->
+            <section id="panel-outpass" class="hidden grid-2">
+                <div class="card">
+                    <h3 class="card-title">Generate Going-Out Gate Pass</h3>
+                    <p class="card-sub">Create a day out-pass when inside Bibi Bhani Girls Hostel, and check back in inside 150m upon return.</p>
+
+                    <div id="active-outpass-box" style="margin-top:14px;"></div>
+
+                    <form id="form-outpass" onsubmit="handleCreateOutpass(event)" class="form-grid" style="margin-top:16px;">
+                        <div class="form-group">
+                            <label class="form-label" for="outpass-destination">Destination *</label>
+                            <select id="outpass-destination" class="form-select" required>
+                                <option value="Fatehgarh Sahib Main Market">Fatehgarh Sahib Main Market</option>
+                                <option value="Sirhind Mandi / Railway Station">Sirhind Mandi / Railway Station</option>
+                                <option value="BBSBEC Academic Block / Library">BBSBEC Academic Block / Library</option>
+                                <option value="Civil Hospital / Pharmacy">Civil Hospital / Pharmacy</option>
+                            </select>
+                        </div>
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="outpass-out-time">Going Out Time *</label>
+                                <input id="outpass-out-time" type="time" class="form-input" value="16:30" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="outpass-return-time">Expected Return *</label>
+                                <input id="outpass-return-time" type="time" class="form-input" value="19:00" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="outpass-purpose">Purpose of Visit *</label>
+                            <input id="outpass-purpose" type="text" class="form-input" placeholder="e.g., Books, stationery, medical errand" required />
+                        </div>
+                        <button id="btn-submit-outpass" type="submit" class="btn btn-navy" style="padding:11px 16px;">
+                            Issue Going-Out Gate Pass
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">My Gate Pass &amp; Return Log</h3>
+                    <p class="card-sub">Return check-in requires being within 150m of the hostel and locks the pass once closed.</p>
+                    <div id="outpass-history-list" style="display:flex; flex-direction:column; gap:10px; margin-top:14px; max-height:420px; overflow-y:auto;"></div>
+                </div>
+            </section>
+
+            <!-- TAB 4: HOME LEAVE -->
+            <section id="panel-homeleave" class="hidden grid-2">
+                <div class="card">
+                    <h3 class="card-title">Apply for Home Leave</h3>
+                    <p class="card-sub">Leave applications start as <strong>Pending</strong> for Warden verification and estimate daily mess rebate (₹180/day full meal rate).</p>
+
+                    <form id="form-homeleave" onsubmit="handleCreateHomeLeave(event)" class="form-grid" style="margin-top:14px;">
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="leave-from">Leave From *</label>
+                                <input id="leave-from" type="date" class="form-input" onchange="updateLeaveRebateEstimate()" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="leave-to">Return Date *</label>
+                                <input id="leave-to" type="date" class="form-input" onchange="updateLeaveRebateEstimate()" required />
+                            </div>
+                        </div>
+
+                        <div id="leave-rebate-preview" style="padding:11px 13px; border-radius:12px; background:var(--amber-light); border:1px solid #fde68a; font-size:12px; color:#78350f; font-weight:700;">
+                            Duration: 1 Day • Estimated Mess Rebate: ₹180 (₹180/day full meal rate)
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="leave-address">Home Address *</label>
+                            <input id="leave-address" type="text" class="form-input" value="#412 Model Town, Ludhiana, Punjab" required />
+                        </div>
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label class="form-label" for="leave-parent">Parent / Guardian Name *</label>
+                                <input id="leave-parent" type="text" class="form-input" value="S. Gurpreet Singh" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="leave-phone">Parent Contact *</label>
+                                <input id="leave-phone" type="text" class="form-input" value="+91 98142-77410" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="leave-reason">Reason for Leave *</label>
+                            <input id="leave-reason" type="text" class="form-input" placeholder="e.g., Family function, hometown visit" required />
+                        </div>
+                        <button type="submit" class="btn btn-amber" style="padding:11px 16px;">
+                            Submit Home Leave Request (Pending)
+                        </button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3 class="card-title">My Home Leave Applications</h3>
+                    <p class="card-sub">Only a verified Warden can approve or reject leave requests.</p>
+                    <div class="table-wrap" style="margin-top:14px;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Leave ID</th>
+                                    <th>Dates</th>
+                                    <th>Rebate Est.</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-leave-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: AUTHORITY NOTICES & FIR / GRIEVANCES / APPLICATIONS -->
+            <section id="panel-notices" class="hidden stack-lg">
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+                        <div>
+                            <h3 class="card-title">Official Notifications by Hostel Authority</h3>
+                            <p class="card-sub">Circulars, gate timings, mess schedules, and notices from Bibi Bhani Girls Hostel (BBSBEC).</p>
+                        </div>
+                        <span id="student-notices-count" class="chip chip-navy">0 Notices</span>
+                    </div>
+                    <div id="student-notices-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <h3 class="card-title">Submit FIR / Grievance / Application</h3>
+                        <p class="card-sub">File a formal hostel application, maintenance/mess grievance, or FIR-style incident report to the Warden.</p>
+
+                        <form id="form-student-grievance" onsubmit="handleCreateGrievance(event)" class="form-grid" style="margin-top:14px;">
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="grv-type">Submission Type *</label>
+                                    <select id="grv-type" class="form-select" required>
+                                        <option value="Application">Formal Application (Room / Study / Rebate)</option>
+                                        <option value="Grievance">Hostel / Mess / Maintenance Grievance</option>
+                                        <option value="FIR Report">FIR-Style Formal Incident / Safety Report</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="grv-severity">Priority / Severity *</label>
+                                    <select id="grv-severity" class="form-select" required>
+                                        <option value="Normal">Normal</option>
+                                        <option value="High">High</option>
+                                        <option value="Urgent / FIR">Urgent / FIR</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="grv-subject">Subject / Title *</label>
+                                <input id="grv-subject" type="text" class="form-input" placeholder="e.g., Room 204 water cooler repair / Study room app" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="grv-details">Detailed Statement / Application Body *</label>
+                                <textarea id="grv-details" rows="3" class="form-textarea" placeholder="Describe dates, room/block details, or requested action..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-navy" style="padding:11px 16px;">
+                                Submit to Warden Authority
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">My Submitted FIRs, Grievances &amp; Applications</h3>
+                        <p class="card-sub">Track status updates and official resolution notes from the Warden.</p>
+                        <div id="student-grievances-list" style="display:flex; flex-direction:column; gap:10px; margin-top:14px; max-height:380px; overflow-y:auto;"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: SECURITY & RULES -->
+            <section id="panel-security" class="hidden stack-lg">
+                <div class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h3 class="card-title">Security &amp; RLS Rules Inspector</h3>
+                            <p class="card-sub">Active enforcement rules for row ownership, immutable check-ins, warden-only approvals, and 150m geofencing.</p>
+                        </div>
+                        <span id="security-session-badge" class="chip chip-indigo">Active: Simranpreet Kaur (student)</span>
+                    </div>
+                    <div id="security-rules-grid" class="grid-2"></div>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px;">
+                        <div>
+                            <h3 class="card-title">Security Audit Trail</h3>
+                            <p class="card-sub">Logs check-ins, home leave decisions, role switches, and blocked/unauthorized actions.</p>
+                        </div>
+                        <span id="audit-count-chip" class="chip chip-slate">0 Events</span>
+                    </div>
+                    <div id="audit-log-list" style="display:flex; flex-direction:column; gap:8px; max-height:360px; overflow-y:auto;"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =================================================================
+             VIEW B: WARDEN ADMIN DASHBOARD (5 DEDICATED SECTIONS)
+             ================================================================= -->
+        <div id="view-warden" class="hidden stack-lg">
+            <div id="warden-guard-card" class="card hidden">
+                <h3 class="card-title">Warden Sign-In Required</h3>
+                <p class="card-sub">You are currently signed in as a student. Sign in with the Warden account to access Warden controls.</p>
+                <div style="margin-top:12px;">
+                    <button type="button" class="btn btn-rose" onclick="openAuthModal('warden', 'Warden Sign-In Required')">Sign In as Warden</button>
+                </div>
+            </div>
+
+            <div id="warden-console-body" class="stack-lg">
+                <section class="card">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <span class="chip chip-rose">Authenticated Warden Console</span>
+                            <h2 style="margin:6px 0 2px; font-size:20px; font-weight:900;">Bibi Bhani Girls Hostel — Warden Admin Dashboard</h2>
+                            <p class="card-sub">Signed in as <strong>Dr. Harpreet Kaur</strong> • Dedicated sections for Attendance &amp; Gate, Leaves, Mess &amp; Billing, Authority Notices, and FIR/Grievances/Applications.</p>
+                        </div>
+                        <button type="button" class="btn btn-outline" onclick="openAuthModal(null, 'Switch Account')">Switch Account</button>
+                    </div>
+
+                    <nav class="warden-tabs" aria-label="Warden Workspace Sections">
+                        <button id="wtab-attendance" type="button" class="tab-btn active" onclick="switchWardenSection('attendance')">Attendance &amp; Gate</button>
+                        <button id="wtab-leaves" type="button" class="tab-btn" onclick="switchWardenSection('leaves')">Leaves</button>
+                        <button id="wtab-mess" type="button" class="tab-btn" onclick="switchWardenSection('mess')">Mess &amp; Billing</button>
+                        <button id="wtab-notices" type="button" class="tab-btn" onclick="switchWardenSection('notices')">Authority Notices</button>
+                        <button id="wtab-grievances" type="button" class="tab-btn" onclick="switchWardenSection('grievances')">FIR, Grievances &amp; Apps</button>
+                    </nav>
+                </section>
+
+                <!-- WARDEN SECTION 1: ATTENDANCE & GATE -->
+                <section id="wsec-attendance" class="stack-lg">
+                    <div class="grid-3">
+                        <div class="kpi-card">
+                            <div class="metric-label">Present Records</div>
+                            <div id="w-att-present" class="kpi-value" style="color:var(--emerald);">0</div>
+                            <div class="kpi-note">Verified within 150m radius</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Currently Out on Gate Pass</div>
+                            <div id="w-att-out" class="kpi-value" style="color:var(--amber);">0</div>
+                            <div class="kpi-note">Active day out-passes</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Approved / Pending Leaves</div>
+                            <div id="w-att-leaves" class="kpi-value" style="color:var(--navy);">0</div>
+                            <div class="kpi-note">Home leave records</div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="card">
+                            <h3 class="card-title">Geofenced Roll Call Attendance Log</h3>
+                            <p class="card-sub">Immutable attendance records submitted within 150m of Bibi Bhani Girls Hostel.</p>
+                            <div id="warden-attendance-list" style="display:flex; flex-direction:column; gap:10px; margin-top:12px; max-height:360px; overflow-y:auto;"></div>
+                        </div>
+
+                        <div class="card">
+                            <h3 class="card-title">Going-Out &amp; Return Gate Log</h3>
+                            <p class="card-sub">Live gate pass movements and geofenced return check-ins.</p>
+                            <div id="warden-gate-list" style="display:flex; flex-direction:column; gap:10px; margin-top:12px; max-height:360px; overflow-y:auto;"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WARDEN SECTION 2: LEAVES -->
+                <section id="wsec-leaves" class="hidden stack-lg">
+                    <div class="card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                            <div>
+                                <h3 class="card-title">Pending Home Leave Requests</h3>
+                                <p class="card-sub">Approve or reject student leave requests; changes immediately sync to the student's portal.</p>
+                            </div>
+                            <span id="w-leaves-pending-chip" class="chip chip-rose">0 Pending</span>
+                        </div>
+                        <div id="warden-leaves-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Reviewed Home Leave History</h3>
+                        <p class="card-sub">Previously approved or rejected home leave applications and estimated mess rebates.</p>
+                        <div class="table-wrap" style="margin-top:12px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID &amp; Resident</th>
+                                        <th>Leave Period</th>
+                                        <th>Rebate Est.</th>
+                                        <th>Decision</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="warden-leaves-history-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WARDEN SECTION 3: MESS & BILLING -->
+                <section id="wsec-mess" class="hidden stack-lg">
+                    <div class="grid-4">
+                        <div class="kpi-card">
+                            <div class="metric-label">Breakfast Marked (₹45)</div>
+                            <div id="w-mess-b-count" class="kpi-value">0</div>
+                            <div class="kpi-note">7:30 AM – 9:30 AM</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Lunch Marked (₹70)</div>
+                            <div id="w-mess-l-count" class="kpi-value">0</div>
+                            <div class="kpi-note">12:30 PM – 2:30 PM</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Dinner Marked (₹65)</div>
+                            <div id="w-mess-d-count" class="kpi-value">0</div>
+                            <div class="kpi-note">7:30 PM – 9:30 PM</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="metric-label">Today's Meal Charges</div>
+                            <div id="w-kpi-mess-rev" class="kpi-value" style="color:var(--emerald);">₹0</div>
+                            <div id="w-kpi-meals" class="kpi-note">0 meals marked today</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Student-by-Student Mess Meals &amp; Monthly Bill Summary</h3>
+                        <p class="card-sub">Consumed meals (B ₹45 • L ₹70 • D ₹65) plus ₹500 monthly establishment fee.</p>
+                        <div class="table-wrap" style="margin-top:12px;">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Resident</th>
+                                        <th>Meals (B / L / D)</th>
+                                        <th>Monthly Bill Total</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="warden-mess-tbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- WARDEN SECTION 4: AUTHORITY NOTIFICATIONS -->
+                <section id="wsec-notices" class="hidden grid-2">
+                    <div class="card">
+                        <h3 class="card-title">Publish Notification by Authority</h3>
+                        <p class="card-sub">Broadcast official circulars, curfew timings, mess updates, or hostel rules to all residents.</p>
+
+                        <form id="form-warden-notice" onsubmit="handlePublishNotice(event)" class="form-grid" style="margin-top:14px;">
+                            <div class="form-grid form-grid-2">
+                                <div class="form-group">
+                                    <label class="form-label" for="notice-category">Category *</label>
+                                    <select id="notice-category" class="form-select" required>
+                                        <option value="Curfew & Gate">Curfew &amp; Gate Timing</option>
+                                        <option value="Mess & Dining">Mess &amp; Dining Schedule</option>
+                                        <option value="Maintenance & Water">Maintenance &amp; Water/Power</option>
+                                        <option value="General Circular">General Hostel Circular</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="notice-priority">Priority *</label>
+                                    <select id="notice-priority" class="form-select" required>
+                                        <option value="Standard">Standard Notice</option>
+                                        <option value="Urgent">Urgent Circular</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="notice-title">Notification Title *</label>
+                                <input id="notice-title" type="text" class="form-input" placeholder="e.g., Gate Return Timing & Special Dinner" required />
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="notice-body">Official Message *</label>
+                                <textarea id="notice-body" rows="3" class="form-textarea" placeholder="Write clear instructions for Bibi Bhani Girls Hostel residents..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-navy" style="padding:11px 16px;">
+                                Publish Official Notice
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <h3 class="card-title">Published Authority Notices</h3>
+                        <p class="card-sub">Toggle urgent priority or remove outdated circulars.</p>
+                        <div id="warden-notices-list" style="display:flex; flex-direction:column; gap:10px; margin-top:14px; max-height:420px; overflow-y:auto;"></div>
+                    </div>
+                </section>
+
+                <!-- WARDEN SECTION 5: FIR, GRIEVANCES & APPLICATIONS -->
+                <section id="wsec-grievances" class="hidden stack-lg">
+                    <div class="card">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+                            <div>
+                                <h3 class="card-title">FIR Reports, Grievances &amp; Student Applications</h3>
+                                <p class="card-sub">Review formal applications, hostel/mess grievances, and FIR-style incident reports, and record official Warden action notes.</p>
+                            </div>
+                            <div>
+                                <label class="sr-only" for="warden-grv-filter">Filter submissions</label>
+                                <select id="warden-grv-filter" class="form-select" style="width:auto;" onchange="renderWardenGrievancesSection()">
+                                    <option value="ALL">All Types (FIR, Grievances &amp; Apps)</option>
+                                    <option value="FIR Report">FIR Reports Only</option>
+                                    <option value="Grievance">Grievances Only</option>
+                                    <option value="Application">Applications Only</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="warden-grievances-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             VIEW C: PLAY STORE & APP STORE PORTRAYAL SHOWCASE
+             ================================================================= -->
+        <div id="view-store" class="hidden stack-lg">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:16px;">
+                    <div>
+                        <span class="chip chip-amber">Store Listing Portrayal</span>
+                        <h2 style="margin:6px 0 2px; font-size:20px; font-weight:900;">Google Play Store &amp; Apple App Store Showcase</h2>
+                        <p class="card-sub">How the BBGH Hostel App is presented for Bibi Bhani Girls Hostel (BBSBEC, Fatehgarh Sahib).</p>
+                    </div>
+                    <button type="button" class="btn btn-navy" onclick="switchPortalView('student')">Back to Live App</button>
+                </div>
+
+                <div class="grid-2">
+                    <div class="store-mockup">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <div class="avatar-circle" style="background:linear-gradient(135deg,#059669,#0f294a);">GP</div>
+                                <div>
+                                    <span class="chip chip-emerald">Google Play</span>
+                                    <h3 style="margin:4px 0 2px; font-size:16px; font-weight:800;">BBGH Hostel — BBSBEC</h3>
+                                    <div style="font-size:12px; color:var(--text-muted);">Baba Banda Singh Bahadur Engg. College</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-emerald" onclick="openInstallModal()">Install</button>
+                        </div>
+                        <p style="font-size:12px; color:#334155; margin:12px 0;">
+                            Geofenced hostel roll call (150m radius around Bibi Bhani Girls Hostel), 3-meal mess attendance &amp; billing, gate out-passes, and home leave requests.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <span class="chip chip-slate">4.9 ★ Rated</span>
+                            <span class="chip chip-slate">8.4 MB</span>
+                            <span class="chip chip-slate">Location Data Safety Disclosed</span>
+                        </div>
+                    </div>
+
+                    <div class="store-mockup">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
+                            <div style="display:flex; gap:12px; align-items:center;">
+                                <div class="avatar-circle" style="background:linear-gradient(135deg,#2563eb,#0f172a);">iOS</div>
+                                <div>
+                                    <span class="chip chip-navy">App Store</span>
+                                    <h3 style="margin:4px 0 2px; font-size:16px; font-weight:800;">BBGH Hostel Portal</h3>
+                                    <div style="font-size:12px; color:var(--text-muted);">Bibi Bhani Girls Hostel • Fatehgarh Sahib</div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-navy" onclick="openInstallModal()">GET</button>
+                        </div>
+                        <p style="font-size:12px; color:#334155; margin:12px 0;">
+                            Designed for iPhone &amp; iPad with Safari PWA support and Capacitor packaging: track daily meals, monthly mess charges + ₹500 establishment fee, and leave approvals.
+                        </p>
+                        <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                            <span class="chip chip-slate">Version 2.4</span>
+                            <span class="chip chip-slate">4+</span>
+                            <span class="chip chip-slate">App Privacy &amp; RLS Protected</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            BBGH Hostel App • Bibi Bhani Girls Hostel, Baba Banda Singh Bahadur Engineering College (BBSBEC), Fatehgarh Sahib
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         4. MOBILE BOTTOM NAVIGATION (6 TABS)
+         ===================================================================== -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <button id="mnav-attendance" type="button" class="mnav-btn active" onclick="switchStudentTab('attendance')">
+            <span>📍</span>
+            <span>Attend</span>
+        </button>
+        <button id="mnav-mess" type="button" class="mnav-btn" onclick="switchStudentTab('mess')">
+            <span>🍽️</span>
+            <span>Mess</span>
+        </button>
+        <button id="mnav-outpass" type="button" class="mnav-btn" onclick="switchStudentTab('outpass')">
+            <span>🚪</span>
+            <span>Pass</span>
+        </button>
+        <button id="mnav-homeleave" type="button" class="mnav-btn" onclick="switchStudentTab('homeleave')">
+            <span>🏠</span>
+            <span>Leave</span>
+        </button>
+        <button id="mnav-notices" type="button" class="mnav-btn" onclick="switchStudentTab('notices')">
+            <span>📢</span>
+            <span>FIR/App</span>
+        </button>
+        <button id="mnav-security" type="button" class="mnav-btn" onclick="switchStudentTab('security')">
+            <span>🔒</span>
+            <span>Rules</span>
+        </button>
+    </nav>
+
+    <!-- =====================================================================
+         5. MODALS (ACCOUNT SWITCHER / LOGIN, PWA INSTALL, STORE PREVIEW)
+         ===================================================================== -->
+    <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 id="auth-modal-title" class="card-title">Switch Student / Warden Account</h3>
+                <button type="button" class="btn btn-outline" style="padding:5px 10px;" onclick="closeAuthModal()">✕</button>
+            </div>
+            <p class="card-sub" style="margin-bottom:14px;">
+                Sign in with a verified student or warden account. Student sessions are row-scoped and cannot access Warden approvals.
+            </p>
+
+            <div class="grid-2" style="margin-bottom:14px;">
+                <button type="button" class="btn btn-outline" style="flex-direction:column; align-items:flex-start; text-align:left;" onclick="fillDemoAccount('student1')">
+                    <span style="font-size:10px; color:var(--navy); text-transform:uppercase;">Student 1</span>
+                    <span>Simranpreet Kaur (2304112)</span>
+                </button>
+                <button type="button" class="btn btn-outline" style="flex-direction:column; align-items:flex-start; text-align:left;" onclick="fillDemoAccount('student2')">
+                    <span style="font-size:10px; color:var(--emerald); text-transform:uppercase;">Student 2</span>
+                    <span>Jasleen Kaur (2304045)</span>
+                </button>
+                <button type="button" class="btn btn-outline" style="grid-column:1 / -1; flex-direction:column; align-items:flex-start; text-align:left; border-color:#fecdd3; background:#fff1f2;" onclick="fillDemoAccount('warden')">
+                    <span style="font-size:10px; color:var(--rose); text-transform:uppercase;">Protected Warden Account</span>
+                    <span>Dr. Harpreet Kaur (warden.bbgh@bbsbec.ac.in • Pass: Warden@BBSBEC)</span>
+                </button>
+            </div>
+
+            <form id="form-auth" onsubmit="handleAuthSubmit(event)" class="form-grid">
+                <div class="form-group">
+                    <label class="form-label" for="auth-email">Email *</label>
+                    <input id="auth-email" type="email" class="form-input" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="auth-passcode">Passcode *</label>
+                    <input id="auth-passcode" type="password" class="form-input" required />
+                </div>
+                <div id="auth-error" class="hidden" style="padding:10px; border-radius:10px; background:var(--rose-light); color:#9f1239; font-size:12px; font-weight:700;"></div>
+                <button type="submit" class="btn btn-navy" style="padding:11px 16px;">Verify &amp; Switch Session</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="install-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+        <div class="modal-card wide">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 id="install-modal-title" class="card-title">Install BBGH Hostel App (PWA)</h3>
+                <button type="button" class="btn btn-outline" style="padding:5px 10px;" onclick="closeInstallModal()">✕</button>
+            </div>
+            <p class="card-sub" style="margin-bottom:14px;">
+                Pin this web app to your phone home screen for fast access to attendance, mess billing, gate passes, and leave updates.
+            </p>
+            <div class="grid-3">
+                <div class="store-mockup">
+                    <strong style="font-size:13px;">Android (Chrome)</strong>
+                    <p style="font-size:12px; color:#334155; margin:8px 0 0;">Tap the <strong>⋮ menu</strong> at top-right and select <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+                </div>
+                <div class="store-mockup">
+                    <strong style="font-size:13px;">iPhone / iPad (Safari)</strong>
+                    <p style="font-size:12px; color:#334155; margin:8px 0 0;">Tap the <strong>Share</strong> icon and choose <strong>Add to Home Screen</strong> to launch full-screen.</p>
+                </div>
+                <div class="store-mockup">
+                    <strong style="font-size:13px;">Play / App Store Build</strong>
+                    <p style="font-size:12px; color:#334155; margin:8px 0 0;">Wrap with <strong>Capacitor</strong> or <strong>PWABuilder</strong> to export signed Android <code>.aab</code> and iOS <code>.ipa</code> packages.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="store-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="store-modal-title">
+        <div class="modal-card wide">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <h3 id="store-modal-title" class="card-title">Play Store &amp; App Store Listing Summary</h3>
+                <button type="button" class="btn btn-outline" style="padding:5px 10px;" onclick="closeStoreModal()">✕</button>
+            </div>
+            <p style="font-size:13px; color:#334155;">
+                <strong>App Name:</strong> BBGH Hostel App — Bibi Bhani Girls Hostel (BBSBEC, Fatehgarh Sahib)<br />
+                <strong>Core Features:</strong> 150m Haversine geofenced attendance &amp; return check-in, 3-meal mess check-in (Breakfast ₹45, Lunch ₹70, Dinner ₹65 + ₹500 establishment fee), gate passes, home leave approvals, authority notices, FIR/grievance/application workflow, and security audit trail.
+            </p>
+            <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+                <button type="button" class="btn btn-outline" onclick="closeStoreModal()">Close</button>
+                <button type="button" class="btn btn-navy" onclick="closeStoreModal(); switchPortalView('store');">Open Full Store Showcase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. APPLICATION SCRIPT WITH RESILIENT ERROR HANDLING
+         ===================================================================== -->
+    <script>
+        const STORAGE_KEY = "bbgh_bbsbec_hostel_app_v5";
+
+        // Bibi Bhani Girls Hostel, BBSBEC, Fatehgarh Sahib coordinates & 150m perimeter
+        const HOSTEL_COORDS = { lat: 30.6311, lng: 76.4044 };
+        const GEOFENCE_RADIUS_METERS = 150;
+        const ESTABLISHMENT_FEE = 500;
+        const DAILY_FULL_MEAL_RATE = 180; // ₹45 + ₹70 + ₹65 = ₹180/day
+
+        const MEAL_DEFS = [
+            { id: "breakfast", code: "B", name: "Breakfast", time: "7:30 AM – 9:30 AM", rate: 45, menu: "Aloo Paratha, Curd, Boiled Egg / Banana, Tea & Milk" },
+            { id: "lunch", code: "L", name: "Lunch", time: "12:30 PM – 2:30 PM", rate: 70, menu: "Dal Makhani, Mix Veg, Steamed Rice, Roti, Salad & Sweet" },
+            { id: "dinner", code: "D", name: "Dinner", time: "7:30 PM – 9:30 PM", rate: 65, menu: "Paneer Bhurji / Seasonal Sabzi, Dal Tadka, Roti, Rice & Kheer" }
+        ];
+
+        const ACCOUNTS = {
+            "simran.2304112@bbsbec.ac.in": {
+                uid: "stu_2304112",
+                role: "student",
+                passcode: "Student@204",
+                name: "Simranpreet Kaur",
+                initials: "SK",
+                rollNo: "2304112",
+                meta: "B.Tech CSE (3rd Year) • <strong>Room 204, Second Floor</strong> • Bibi Bhani Girls Hostel, BBSBEC"
+            },
+            "jasleen.2304045@bbsbec.ac.in": {
+                uid: "stu_2304045",
+                role: "student",
+                passcode: "Student@102",
+                name: "Jasleen Kaur",
+                initials: "JK",
+                rollNo: "2304045",
+                meta: "B.Tech ECE (3rd Year) • <strong>Room 102, First Floor</strong> • Bibi Bhani Girls Hostel, BBSBEC"
+            },
+            "warden.bbgh@bbsbec.ac.in": {
+                uid: "wrd_harpreet_01",
+                role: "warden",
+                passcode: "Warden@BBSBEC",
+                name: "Dr. Harpreet Kaur",
+                initials: "HK",
+                rollNo: "WARDEN-BBGH",
+                meta: "Chief Hostel Warden • Bibi Bhani Girls Hostel, BBSBEC"
+            }
+        };
+
+        let pendingRoleTarget = null;
+        let toastTimer = null;
+
+        function byId(id) {
+            return document.getElementById(id);
+        }
+
+        function setText(id, text) {
+            const el = byId(id);
+            if (el) el.textContent = text;
+        }
+
+        function setHtml(id, html) {
+            const el = byId(id);
+            if (el) el.innerHTML = html;
+        }
+
+        function createDefaultState() {
+            return {
+                session: {
+                    uid: "stu_2304112",
+                    role: "student",
+                    email: "simran.2304112@bbsbec.ac.in",
+                    name: "Simranpreet Kaur",
+                    initials: "SK",
+                    rollNo: "2304112",
+                    meta: "B.Tech CSE (3rd Year) • <strong>Room 204, Second Floor</strong> • Bibi Bhani Girls Hostel, BBSBEC"
+                },
+                portalView: "student",
+                studentTab: "attendance",
+                wardenSection: "attendance",
+                locationMode: "inside",
+                currentCoords: { lat: 30.6313, lng: 76.4046 },
+                distanceMeters: 24,
+
+                todayAttendance: {
+                    marked: false,
+                    locked: false,
+                    time: null,
+                    distance: null,
+                    coords: null
+                },
+
+                attendanceHistory: [
+                    { id: "ATT-904", ownerUid: "stu_2304112", date: "Nov 22, 2026", time: "08:40 PM", status: "Present", distance: "19m", coords: "30.6312° N, 76.4045° E", locked: true },
+                    { id: "ATT-903", ownerUid: "stu_2304112", date: "Nov 21, 2026", time: "08:15 PM", status: "Present", distance: "31m", coords: "30.6314° N, 76.4046° E", locked: true },
+                    { id: "ATT-902", ownerUid: "stu_2304112", date: "Nov 20, 2026", time: "08:55 PM", status: "Present", distance: "14m", coords: "30.6311° N, 76.4045° E", locked: true },
+                    { id: "ATT-901", ownerUid: "stu_2304045", date: "Nov 22, 2026", time: "08:22 PM", status: "Present", distance: "22m", coords: "30.6312° N, 76.4044° E", locked: true }
+                ],
+
+                messByStudent: {
+                    stu_2304112: {
+                        today: {
+                            breakfast: { marked: true, locked: true, time: "08:16 AM", distance: "18m" },
+                            lunch: { marked: true, locked: true, time: "01:14 PM", distance: "21m" },
+                            dinner: { marked: false, locked: false, time: null, distance: null }
+                        },
+                        priorMeals: { breakfast: 18, lunch: 19, dinner: 18 },
+                        ledger: [
+                            { date: "Nov 22, 2026", b: true, l: true, d: true, locked: true },
+                            { date: "Nov 21, 2026", b: true, l: true, d: false, locked: true },
+                            { date: "Nov 20, 2026", b: true, l: true, d: true, locked: true },
+                            { date: "Nov 19, 2026", b: false, l: false, d: false, locked: true }
+                        ]
+                    },
+                    stu_2304045: {
+                        today: {
+                            breakfast: { marked: true, locked: true, time: "08:05 AM", distance: "15m" },
+                            lunch: { marked: false, locked: false, time: null, distance: null },
+                            dinner: { marked: false, locked: false, time: null, distance: null }
+                        },
+                        priorMeals: { breakfast: 20, lunch: 20, dinner: 19 },
+                        ledger: [
+                            { date: "Nov 22, 2026", b: true, l: true, d: true, locked: true },
+                            { date: "Nov 21, 2026", b: true, l: true, d: true, locked: true },
+                            { date: "Nov 20, 2026", b: true, l: false, d: true, locked: true }
+                        ]
+                    }
+                },
+
+                outpasses: [
+                    {
+                        id: "OP-8821",
+                        ownerUid: "stu_2304112",
+                        studentName: "Simranpreet Kaur",
+                        room: "204",
+                        rollNo: "2304112",
+                        destination: "Fatehgarh Sahib Main Market",
+                        purpose: "Stationery & Books",
+                        outTime: "16:15",
+                        expectedReturn: "18:30",
+                        actualReturn: "06:10 PM",
+                        status: "Returned",
+                        locked: true,
+                        checkinDistance: "27m"
+                    },
+                    {
+                        id: "OP-8825",
+                        ownerUid: "stu_2304045",
+                        studentName: "Jasleen Kaur",
+                        room: "102",
+                        rollNo: "2304045",
+                        destination: "BBSBEC Academic Block / Library",
+                        purpose: "Lab Record & Printout",
+                        outTime: "16:50",
+                        expectedReturn: "18:45",
+                        actualReturn: null,
+                        status: "Outside",
+                        locked: false,
+                        checkinDistance: null
+                    }
+                ],
+
+                homeLeaves: [
+                    {
+                        id: "HL-209",
+                        ownerUid: "stu_2304112",
+                        studentName: "Simranpreet Kaur",
+                        room: "204",
+                        rollNo: "2304112",
+                        fromDate: "2026-11-28",
+                        toDate: "2026-11-30",
+                        days: 3,
+                        rebateEst: 540,
+                        address: "#412 Model Town, Ludhiana, Punjab",
+                        parentName: "S. Gurpreet Singh",
+                        parentPhone: "+91 98142-77410",
+                        reason: "Weekend family visit home",
+                        status: "Pending",
+                        reviewedBy: null
+                    },
+                    {
+                        id: "HL-210",
+                        ownerUid: "stu_2304045",
+                        studentName: "Jasleen Kaur",
+                        room: "102",
+                        rollNo: "2304045",
+                        fromDate: "2026-11-26",
+                        toDate: "2026-11-27",
+                        days: 2,
+                        rebateEst: 360,
+                        address: "Sector 70, Mohali, Punjab",
+                        parentName: "S. Kuldeep Singh",
+                        parentPhone: "+91 98150-44123",
+                        reason: "Cousin's engagement ceremony",
+                        status: "Pending",
+                        reviewedBy: null
+                    },
+                    {
+                        id: "HL-198",
+                        ownerUid: "stu_2304112",
+                        studentName: "Simranpreet Kaur",
+                        room: "204",
+                        rollNo: "2304112",
+                        fromDate: "2026-11-18",
+                        toDate: "2026-11-19",
+                        days: 2,
+                        rebateEst: 360,
+                        address: "#412 Model Town, Ludhiana, Punjab",
+                        parentName: "S. Gurpreet Singh",
+                        parentPhone: "+91 98142-77410",
+                        reason: "Medical dental checkup",
+                        status: "Approved",
+                        reviewedBy: "Dr. Harpreet Kaur"
+                    }
+                ],
+
+                notices: [
+                    {
+                        id: "NTC-104",
+                        category: "Curfew & Gate",
+                        priority: "Urgent",
+                        title: "Evening Gate Return Timing — Bibi Bhani Girls Hostel",
+                        body: "All residents returning from Fatehgarh Sahib market or BBSBEC academic blocks must complete geofenced return check-in at the hostel gate by 7:30 PM.",
+                        postedBy: "Dr. Harpreet Kaur (Warden)",
+                        date: "Nov 23, 2026 • 09:00 AM"
+                    },
+                    {
+                        id: "NTC-103",
+                        category: "Mess & Dining",
+                        priority: "Standard",
+                        title: "Monthly Mess Rebate & Meal Check-In Reminder",
+                        body: "Breakfast (₹45), Lunch (₹70), and Dinner (₹65) check-ins are locked once marked inside the 150m hostel boundary. Approved home leaves qualify for ₹180/day meal rebate.",
+                        postedBy: "Dr. Harpreet Kaur (Warden)",
+                        date: "Nov 20, 2026 • 11:30 AM"
+                    }
+                ],
+
+                grievances: [
+                    {
+                        id: "FIR-501",
+                        type: "FIR Report",
+                        severity: "Urgent / FIR",
+                        ownerUid: "stu_2304045",
+                        studentName: "Jasleen Kaur",
+                        room: "102",
+                        rollNo: "2304045",
+                        subject: "Unidentified two-wheeler loitering near rear hostel lane",
+                        details: "Reported around 07:10 PM near the back boundary wall of Bibi Bhani Girls Hostel. Requesting immediate guard patrol and CCTV review.",
+                        status: "Under Review",
+                        wardenNote: "Security guard roster alerted; CCTV footage from 6:55–7:20 PM under inspection.",
+                        date: "Nov 22, 2026 • 07:25 PM"
+                    },
+                    {
+                        id: "GRV-502",
+                        type: "Grievance",
+                        severity: "High",
+                        ownerUid: "stu_2304112",
+                        studentName: "Simranpreet Kaur",
+                        room: "204",
+                        rollNo: "2304112",
+                        subject: "Second floor corridor water cooler pressure low",
+                        details: "Drinking water dispenser near Room 204 has slow flow during morning meal hours.",
+                        status: "Open",
+                        wardenNote: "",
+                        date: "Nov 23, 2026 • 08:45 AM"
+                    },
+                    {
+                        id: "APP-503",
+                        type: "Application",
+                        severity: "Normal",
+                        ownerUid: "stu_2304112",
+                        studentName: "Simranpreet Kaur",
+                        room: "204",
+                        rollNo: "2304112",
+                        subject: "Application for extended reading room access before exams",
+                        details: "Requesting permission to use the hostel common reading room until 11:30 PM during sessional exam week.",
+                        status: "Action Taken / Resolved",
+                        wardenNote: "Approved with roll call sign-in by 9:30 PM; reading room key with night attendant.",
+                        date: "Nov 19, 2026 • 03:10 PM"
+                    }
+                ],
+
+                auditLogs: [
+                    { id: "AUD-703", actor: "Simranpreet Kaur (stu_2304112)", event: "Mess Lunch Check-In Locked (₹70)", meta: "GPS: 21m inside 150m perimeter • 01:14 PM", severity: "allow" },
+                    { id: "AUD-702", actor: "Simranpreet Kaur (stu_2304112)", event: "Mess Breakfast Check-In Locked (₹45)", meta: "GPS: 18m inside 150m perimeter • 08:16 AM", severity: "allow" },
+                    { id: "AUD-701", actor: "System Policy Guard", event: "Row Ownership & Immutable Log Policies Active", meta: "Students scoped to own UID; Warden role verified", severity: "info" }
+                ]
+            };
+        }
+
+        let state = createDefaultState();
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (err) {
+                // Ignore storage errors in sandboxed frames
+            }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === "object" && parsed.session && parsed.messByStudent) {
+                    const def = createDefaultState();
+                    state = Object.assign(def, parsed);
+                    state.session = Object.assign(def.session, parsed.session || {});
+                    state.todayAttendance = Object.assign(def.todayAttendance, parsed.todayAttendance || {});
+                    if (!Array.isArray(state.attendanceHistory)) state.attendanceHistory = def.attendanceHistory;
+                    if (!Array.isArray(state.outpasses)) state.outpasses = def.outpasses;
+                    if (!Array.isArray(state.homeLeaves)) state.homeLeaves = def.homeLeaves;
+                    if (!Array.isArray(state.notices)) state.notices = def.notices;
+                    if (!Array.isArray(state.grievances)) state.grievances = def.grievances;
+                    if (!Array.isArray(state.auditLogs)) state.auditLogs = def.auditLogs;
+                }
+            } catch (err) {
+                state = createDefaultState();
+            }
+        }
+
+        function resetDemoData() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (err) {}
+            state = createDefaultState();
+            saveState();
+            initDefaultDates();
+            renderAll();
+            showToast("Demo data reset to clean initial state.", "success");
+        }
+
+        function showToast(msg, type = "success") {
+            try {
+                const el = byId("toast-bar");
+                if (!el) return;
+                el.textContent = msg;
+                el.className = `toast-bar ${type === "error" ? "error" : type === "warning" ? "warning" : ""}`;
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.classList.add("hidden");
+                }, 3800);
+            } catch (err) {}
+        }
+
+        // =====================================================================
+        // GEOFENCE MATH & LOCATION MODE
+        // =====================================================================
+        function calculateHaversineMeters(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const toRad = deg => (deg * Math.PI) / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return Math.round(R * c);
+        }
+
+        function isInsideGeofence() {
+            return typeof state.distanceMeters === "number" && state.distanceMeters <= GEOFENCE_RADIUS_METERS;
+        }
+
+        function setLocationMode(mode) {
+            try {
+                state.locationMode = mode;
+                if (mode === "inside") {
+                    state.currentCoords = { lat: 30.6313, lng: 76.4046 };
+                    state.distanceMeters = calculateHaversineMeters(
+                        HOSTEL_COORDS.lat, HOSTEL_COORDS.lng,
+                        state.currentCoords.lat, state.currentCoords.lng
+                    );
+                    saveState();
+                    renderGeofenceBanner();
+                    renderAttendanceCard();
+                    renderMessTab();
+                    renderOutpassTab();
+                } else if (mode === "outside") {
+                    state.currentCoords = { lat: 30.6445, lng: 76.4070 };
+                    state.distanceMeters = calculateHaversineMeters(
+                        HOSTEL_COORDS.lat, HOSTEL_COORDS.lng,
+                        state.currentCoords.lat, state.currentCoords.lng
+                    );
+                    saveState();
+                    renderGeofenceBanner();
+                    renderAttendanceCard();
+                    renderMessTab();
+                    renderOutpassTab();
+                } else if (mode === "real") {
+                    if (!navigator.geolocation) {
+                        showToast("Geolocation unavailable in this browser. Using Inside Hostel (24m).", "warning");
+                        setLocationMode("inside");
+                        return;
+                    }
+                    showToast("Requesting device GPS coordinates...", "warning");
+                    navigator.geolocation.getCurrentPosition(
+                        pos => {
+                            state.currentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                            state.distanceMeters = calculateHaversineMeters(
+                                HOSTEL_COORDS.lat, HOSTEL_COORDS.lng,
+                                state.currentCoords.lat, state.currentCoords.lng
+                            );
+                            saveState();
+                            renderGeofenceBanner();
+                            renderAttendanceCard();
+                            renderMessTab();
+                            renderOutpassTab();
+                            showToast(`Real GPS updated: ${state.distanceMeters}m from Bibi Bhani Girls Hostel.`, "success");
+                        },
+                        () => {
+                            showToast("GPS permission denied or unavailable. Falling back to Inside Hostel (24m).", "warning");
+                            setLocationMode("inside");
+                        },
+                        { enableHighAccuracy: true, timeout: 9000 }
+                    );
+                }
+            } catch (err) {
+                showToast("Location update encountered an error; using Inside Hostel (24m).", "warning");
+            }
+        }
+
+        function renderGeofenceBanner() {
+            try {
+                const banner = byId("geofence-banner");
+                const icon = byId("geofence-badge-icon");
+                const title = byId("geofence-status-title");
+                const desc = byId("geofence-status-desc");
+                const distEl = byId("metric-distance");
+                const coordsEl = byId("metric-coords");
+
+                const inside = isInsideGeofence();
+                if (banner) banner.classList.toggle("outside", !inside);
+                if (icon) icon.textContent = inside ? "IN" : "OUT";
+                if (title) {
+                    title.textContent = inside
+                        ? "Inside Hostel Perimeter — Check-Ins Unlocked"
+                        : "Outside Hostel Perimeter — Geofenced Check-Ins Blocked";
+                    title.style.color = inside ? "#065f46" : "#9f1239";
+                }
+                if (desc) {
+                    desc.textContent = inside
+                        ? `Verified ${state.distanceMeters}m from Bibi Bhani Girls Hostel (within 150m limit). Roll call, 3-meal mess check-ins, and return check-ins are allowed.`
+                        : `You are ${state.distanceMeters}m away from Bibi Bhani Girls Hostel (outside 150m limit). Attendance and mess check-ins are blocked until inside the hostel boundary.`;
+                }
+                if (distEl) {
+                    distEl.textContent = `${state.distanceMeters}m`;
+                    distEl.style.color = inside ? "#059669" : "#e11d48";
+                }
+                if (coordsEl) {
+                    coordsEl.textContent = `${Number(state.currentCoords.lat).toFixed(4)}° N, ${Number(state.currentCoords.lng).toFixed(4)}° E`;
+                }
+
+                ["inside", "outside", "real"].forEach(m => {
+                    const btn = byId(`loc-btn-${m}`);
+                    if (btn) btn.classList.toggle("active", state.locationMode === m);
+                });
+            } catch (err) {}
+        }
+
+        // =====================================================================
+        // SESSION, ROLE GUARD & AUDIT LOG
+        // =====================================================================
+        function appendAudit(event, meta, severity = "allow") {
+            state.auditLogs.unshift({
+                id: "AUD-" + Math.floor(800 + Math.random() * 9000),
+                actor: `${state.session.name} (${state.session.uid})`,
+                event,
+                meta,
+                severity
+            });
+            if (state.auditLogs.length > 50) state.auditLogs.pop();
+        }
+
+        function requestRoleView(view) {
+            if (view === "warden" && state.session.role !== "warden") {
+                appendAudit("Blocked Warden Console Access", `User ${state.session.name} has role '${state.session.role}'`, "warn");
+                saveState();
+                renderSecurityTab();
+                openAuthModal("warden", "Warden Sign-In Required");
+                return;
+            }
+            switchPortalView(view);
+        }
+
+        function switchPortalView(view) {
+            state.portalView = view;
+            const vStudent = byId("view-student");
+            const vWarden = byId("view-warden");
+            const vStore = byId("view-store");
+            const mNav = byId("mobile-bottom-nav");
+
+            if (vStudent) vStudent.classList.toggle("hidden", view !== "student");
+            if (vWarden) vWarden.classList.toggle("hidden", view !== "warden");
+            if (vStore) vStore.classList.toggle("hidden", view !== "store");
+            if (mNav) mNav.classList.toggle("hidden", view !== "student");
+
+            const bStudent = byId("btn-view-student");
+            const bWarden = byId("btn-view-warden");
+            const bStore = byId("btn-view-store");
+            if (bStudent) bStudent.classList.toggle("active", view === "student");
+            if (bWarden) bWarden.classList.toggle("active", view === "warden");
+            if (bStore) bStore.classList.toggle("active", view === "store");
+
+            saveState();
+            if (view === "warden") renderWardenDashboard();
+        }
+
+        function openAuthModal(roleTarget = null, title = "Switch Student / Warden Account") {
+            pendingRoleTarget = roleTarget;
+            setText("auth-modal-title", title);
+            const errBox = byId("auth-error");
+            if (errBox) errBox.classList.add("hidden");
+
+            if (roleTarget === "warden" && state.session.role !== "warden") {
+                fillDemoAccount("warden");
+            } else {
+                const emailInput = byId("auth-email");
+                const passInput = byId("auth-passcode");
+                if (emailInput) emailInput.value = state.session.email;
+                if (passInput) passInput.value = "";
+            }
+            const modal = byId("auth-modal");
+            if (modal) modal.classList.remove("hidden");
+        }
+
+        function closeAuthModal() {
+            pendingRoleTarget = null;
+            const modal = byId("auth-modal");
+            if (modal) modal.classList.add("hidden");
+        }
+
+        function fillDemoAccount(key) {
+            const map = {
+                student1: ["simran.2304112@bbsbec.ac.in", "Student@204"],
+                student2: ["jasleen.2304045@bbsbec.ac.in", "Student@102"],
+                warden: ["warden.bbgh@bbsbec.ac.in", "Warden@BBSBEC"]
+            };
+            const pair = map[key];
+            if (!pair) return;
+            const emailEl = byId("auth-email");
+            const passEl = byId("auth-passcode");
+            if (emailEl) emailEl.value = pair[0];
+            if (passEl) passEl.value = pair[1];
+        }
+
+        function handleAuthSubmit(e) {
+            if (e) e.preventDefault();
+            const emailEl = byId("auth-email");
+            const passEl = byId("auth-passcode");
+            const errBox = byId("auth-error");
+
+            const email = (emailEl ? emailEl.value : "").trim().toLowerCase();
+            const passcode = passEl ? passEl.value : "";
+            const acc = ACCOUNTS[email];
+
+            if (!acc || acc.passcode !== passcode) {
+                if (errBox) {
+                    errBox.textContent = "Invalid email or passcode. Choose one of the verified demo accounts above.";
+                    errBox.classList.remove("hidden");
+                }
+                appendAudit(`Failed Sign-In (${email})`, "Rejected by authentication check", "deny");
+                saveState();
+                renderSecurityTab();
+                return;
+            }
+
+            if (pendingRoleTarget === "warden" && acc.role !== "warden") {
+                if (errBox) {
+                    errBox.textContent = "Role Protection Blocked: Student accounts cannot access Warden Admin.";
+                    errBox.classList.remove("hidden");
+                }
+                appendAudit(`Blocked Privilege Escalation by ${acc.name}`, "Attempted Warden view with student account", "deny");
+                saveState();
+                renderSecurityTab();
+                return;
+            }
+
+            state.session = {
+                uid: acc.uid,
+                role: acc.role,
+                email,
+                name: acc.name,
+                initials: acc.initials,
+                rollNo: acc.rollNo,
+                meta: acc.meta
+            };
+
+            const nextView = pendingRoleTarget || (acc.role === "warden" ? "warden" : "student");
+            if (errBox) errBox.classList.add("hidden");
+            closeAuthModal();
+            appendAudit(`Authenticated Session (${acc.role.toUpperCase()})`, `Signed in as ${acc.name} (${acc.uid})`, "allow");
+            saveState();
+            renderAll();
+            switchPortalView(nextView);
+            showToast(`Signed in as ${acc.name} (${acc.role.toUpperCase()}).`, "success");
+        }
+
+        function openInstallModal() {
+            const m = byId("install-modal");
+            if (m) m.classList.remove("hidden");
+        }
+
+        function closeInstallModal() {
+            const m = byId("install-modal");
+            if (m) m.classList.add("hidden");
+        }
+
+        function openStoreModal() {
+            const m = byId("store-modal");
+            if (m) m.classList.remove("hidden");
+        }
+
+        function closeStoreModal() {
+            const m = byId("store-modal");
+            if (m) m.classList.add("hidden");
+        }
+
+        // =====================================================================
+        // STUDENT TABS & WORKFLOWS
+        // =====================================================================
+        function switchStudentTab(tab) {
+            const tabs = ["attendance", "mess", "outpass", "homeleave", "notices", "security"];
+            const validTab = tabs.includes(tab) ? tab : "attendance";
+            state.studentTab = validTab;
+
+            tabs.forEach(t => {
+                const panel = byId(`panel-${t}`);
+                const dBtn = byId(`tab-${t}`);
+                const mBtn = byId(`mnav-${t}`);
+                if (panel) panel.classList.toggle("hidden", t !== validTab);
+                if (dBtn) dBtn.classList.toggle("active", t === validTab);
+                if (mBtn) mBtn.classList.toggle("active", t === validTab);
+            });
+            saveState();
+        }
+
+        function renderProfileCard() {
+            setText("header-session-label", `${state.session.name.split(" ")[0]} (${state.session.role.toUpperCase()})`);
+            setText("student-avatar", state.session.initials);
+            setText("student-name", state.session.name);
+            setText("student-roll", `Roll No: ${state.session.rollNo}`);
+            setHtml("student-meta", state.session.meta);
+
+            const activeOut = state.outpasses.find(p => p.ownerUid === state.session.uid && p.status === "Outside");
+            const pres = byId("student-presence");
+            if (pres) {
+                if (activeOut) {
+                    pres.className = "chip chip-amber";
+                    pres.textContent = `Out of Hostel (${activeOut.destination})`;
+                } else {
+                    pres.className = "chip chip-emerald";
+                    pres.textContent = "In Hostel";
+                }
+            }
+        }
+
+        function handleMarkAttendance() {
+            if (state.todayAttendance.marked || state.todayAttendance.locked) {
+                showToast("Immutable Record Lock: Today's roll call is already marked and locked.", "warning");
+                return;
+            }
+            if (!isInsideGeofence()) {
+                appendAudit(
+                    "Blocked Roll Call Check-In (Outside Geofence)",
+                    `Distance: ${state.distanceMeters}m from Bibi Bhani Girls Hostel`,
+                    "deny"
+                );
+                saveState();
+                renderSecurityTab();
+                showToast(`Blocked: You are ${state.distanceMeters}m away. Must be within 150m of Bibi Bhani Girls Hostel.`, "error");
+                return;
+            }
+
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            const dateStr = now.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+            const coordsStr = `${Number(state.currentCoords.lat).toFixed(4)}° N, ${Number(state.currentCoords.lng).toFixed(4)}° E`;
+
+            state.todayAttendance = {
+                marked: true,
+                locked: true,
+                time: timeStr,
+                distance: `${state.distanceMeters}m`,
+                coords: coordsStr
+            };
+
+            state.attendanceHistory.unshift({
+                id: "ATT-" + Math.floor(1000 + Math.random() * 8999),
+                ownerUid: state.session.uid,
+                date: dateStr,
+                time: timeStr,
+                status: "Present",
+                distance: `${state.distanceMeters}m`,
+                coords: coordsStr,
+                locked: true
+            });
+
+            appendAudit(`Roll Call Committed & Locked (${dateStr})`, `GPS: ${state.distanceMeters}m (${coordsStr}) at ${timeStr}`, "allow");
+            saveState();
+            renderAttendanceCard();
+            renderWardenDashboard();
+            renderSecurityTab();
+            showToast(`Hostel attendance marked Present at ${timeStr} and locked!`, "success");
+        }
+
+        function renderAttendanceCard() {
+            const badge = byId("today-att-badge");
+            const detail = byId("today-att-detail");
+            const btn = byId("btn-mark-attendance");
+            const inside = isInsideGeofence();
+
+            if (state.todayAttendance.marked) {
+                if (badge) {
+                    badge.className = "chip chip-emerald";
+                    badge.textContent = `Marked Present • Locked (${state.todayAttendance.time})`;
+                }
+                if (detail) {
+                    detail.textContent = `Verified at ${state.todayAttendance.time} (${state.todayAttendance.distance} from hostel). Historical record is locked.`;
+                }
+                if (btn) {
+                    btn.disabled = true;
+                    btn.textContent = "Attendance Marked & Locked for Today";
+                }
+            } else {
+                if (badge) {
+                    badge.className = inside ? "chip chip-amber" : "chip chip-rose";
+                    badge.textContent = inside ? "Ready Within 150m" : `Blocked (${state.distanceMeters}m Away)`;
+                }
+                if (detail) {
+                    detail.textContent = inside
+                        ? `You are ${state.distanceMeters}m inside Bibi Bhani Girls Hostel. Tap below to record roll call.`
+                        : `Move inside 150m of Bibi Bhani Girls Hostel (currently ${state.distanceMeters}m away) to mark attendance.`;
+                }
+                if (btn) {
+                    btn.disabled = !inside;
+                    btn.textContent = inside ? "Mark My Hostel Attendance Now" : "Outside Hostel Radius — Check-In Locked";
+                }
+            }
+
+            const myLogs = state.attendanceHistory.filter(a => a.ownerUid === state.session.uid || state.session.role === "warden");
+            setText("stat-att-present", String(myLogs.filter(a => a.status === "Present").length + 17));
+
+            setHtml("attendance-history-list", myLogs.map(row => `
+                <div class="log-item">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <strong style="font-size:13px;">${row.date}</strong>
+                            <span class="chip chip-slate">Locked</span>
+                        </div>
+                        <div class="font-mono" style="font-size:11px; color:var(--text-muted);">${row.coords} • ${row.distance}</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <span class="chip chip-emerald">${row.status}</span>
+                        <div class="font-mono" style="font-size:11px; color:var(--text-muted); margin-top:2px;">${row.time}</div>
+                    </div>
+                </div>
+            `).join(""));
+        }
+
+        function getActiveStudentMess() {
+            const uid = state.messByStudent[state.session.uid] ? state.session.uid : "stu_2304112";
+            return state.messByStudent[uid];
+        }
+
+        function handleMarkMeal(mealId) {
+            const mess = getActiveStudentMess();
+            const entry = mess && mess.today ? mess.today[mealId] : null;
+            if (!entry || entry.marked || entry.locked) {
+                showToast("Immutable Meal Lock: This meal is already recorded and cannot be edited.", "warning");
+                return;
+            }
+            if (!isInsideGeofence()) {
+                appendAudit(`Blocked ${mealId.toUpperCase()} Mess Check-In (Outside 150m)`, `Distance: ${state.distanceMeters}m`, "deny");
+                saveState();
+                renderSecurityTab();
+                showToast(`Mess check-in blocked (${state.distanceMeters}m away). Must be within 150m of the hostel.`, "error");
+                return;
+            }
+
+            const mealDef = MEAL_DEFS.find(m => m.id === mealId) || { name: mealId, rate: 45 };
+            const nowStr = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            entry.marked = true;
+            entry.locked = true;
+            entry.time = nowStr;
+            entry.distance = `${state.distanceMeters}m`;
+
+            appendAudit(`Mess ${mealDef.name} Committed & Locked (₹${mealDef.rate})`, `GPS: ${entry.distance} at ${nowStr}`, "allow");
+            saveState();
+            renderMessTab();
+            renderWardenDashboard();
+            renderSecurityTab();
+            showToast(`${mealDef.name} marked Present (₹${mealDef.rate}) and locked!`, "success");
+        }
+
+        function renderMessTab() {
+            const mess = getActiveStudentMess();
+            const inside = isInsideGeofence();
+
+            const bCount = mess.priorMeals.breakfast + (mess.today.breakfast.marked ? 1 : 0);
+            const lCount = mess.priorMeals.lunch + (mess.today.lunch.marked ? 1 : 0);
+            const dCount = mess.priorMeals.dinner + (mess.today.dinner.marked ? 1 : 0);
+
+            const mealsCost = (bCount * 45) + (lCount * 70) + (dCount * 65);
+            const totalBill = mealsCost + ESTABLISHMENT_FEE;
+            const maxPossibleMealsCost = 23 * DAILY_FULL_MEAL_RATE;
+            const rebateSaved = Math.max(0, maxPossibleMealsCost - mealsCost);
+
+            setText("mess-meals-cost", `₹${mealsCost.toLocaleString("en-IN")}`);
+            setText("mess-meals-count-note", `${bCount}B • ${lCount}L • ${dCount}D (₹45/₹70/₹65)`);
+            setText("mess-est-fee", `₹${ESTABLISHMENT_FEE}`);
+            setText("mess-total-bill", `₹${totalBill.toLocaleString("en-IN")}`);
+            setText("mess-rebate-saved", `₹${rebateSaved.toLocaleString("en-IN")}`);
+
+            const todayMarkedCount = ["breakfast", "lunch", "dinner"].filter(k => mess.today[k].marked).length;
+            setText("today-meals-summary-chip", `${todayMarkedCount} / 3 Meals Marked Today`);
+
+            setHtml("mess-meals-grid", MEAL_DEFS.map(m => {
+                const st = mess.today[m.id];
+                const disabled = Boolean(st.marked || st.locked || !inside);
+                let btnLabel = `Mark ${m.name} (+₹${m.rate})`;
+                if (st.marked) btnLabel = `${m.name} Marked & Locked (${st.time})`;
+                else if (!inside) btnLabel = "Outside 150m — Blocked";
+
+                return `
+                    <div class="meal-card ${st.marked ? "done" : ""}">
+                        <div>
+                            <div class="meal-top">
+                                <div>
+                                    <strong style="font-size:15px;">${m.name}</strong>
+                                    <div style="font-size:11px; color:var(--text-muted);">${m.time}</div>
+                                </div>
+                                <div class="meal-price">₹${m.rate}</div>
+                            </div>
+                            <div class="menu-box" style="margin-top:10px;">
+                                <strong>Menu:</strong> ${m.menu}
+                            </div>
+                        </div>
+                        <button type="button" class="btn ${st.marked ? "btn-emerald" : "btn-navy"}" style="width:100%;" ${disabled ? "disabled" : ""} onclick="handleMarkMeal('${m.id}')">
+                            ${btnLabel}
+                        </button>
+                    </div>
+                `;
+            }).join(""));
+
+            const ledgerRows = [
+                {
+                    date: "Today (Nov 23, 2026)",
+                    b: mess.today.breakfast.marked,
+                    l: mess.today.lunch.marked,
+                    d: mess.today.dinner.marked
+                },
+                ...mess.ledger
+            ];
+
+            setHtml("mess-ledger-tbody", ledgerRows.map(r => {
+                const daySum = (r.b ? 45 : 0) + (r.l ? 70 : 0) + (r.d ? 65 : 0);
+                return `
+                    <tr>
+                        <td><strong>${r.date}</strong></td>
+                        <td>${r.b ? '<span class="chip chip-emerald">Present (₹45)</span>' : '<span class="chip chip-slate">Skipped</span>'}</td>
+                        <td>${r.l ? '<span class="chip chip-emerald">Present (₹70)</span>' : '<span class="chip chip-slate">Skipped</span>'}</td>
+                        <td>${r.d ? '<span class="chip chip-emerald">Present (₹65)</span>' : '<span class="chip chip-slate">Skipped</span>'}</td>
+                        <td><strong>₹${daySum}</strong></td>
+                        <td><span class="chip chip-slate">Locked</span></td>
+                    </tr>
+                `;
+            }).join(""));
+        }
+
+        function handleCreateOutpass(e) {
+            if (e) e.preventDefault();
+            if (!isInsideGeofence()) {
+                showToast(`Must be inside 150m of Bibi Bhani Girls Hostel to issue an Out-Pass (${state.distanceMeters}m away).`, "error");
+                return;
+            }
+            const existing = state.outpasses.find(p => p.ownerUid === state.session.uid && p.status === "Outside");
+            if (existing) {
+                showToast(`You already have active Gate Pass ${existing.id}. Check in upon return first.`, "warning");
+                return;
+            }
+
+            const destEl = byId("outpass-destination");
+            const purpEl = byId("outpass-purpose");
+            const outEl = byId("outpass-out-time");
+            const retEl = byId("outpass-return-time");
+
+            const pass = {
+                id: "OP-" + Math.floor(8830 + Math.random() * 900),
+                ownerUid: state.session.uid,
+                studentName: state.session.name,
+                room: state.session.rollNo === "2304045" ? "102" : "204",
+                rollNo: state.session.rollNo,
+                destination: destEl ? destEl.value : "Fatehgarh Sahib Main Market",
+                purpose: purpEl ? purpEl.value.trim() : "Errand",
+                outTime: outEl ? outEl.value : "16:30",
+                expectedReturn: retEl ? retEl.value : "19:00",
+                actualReturn: null,
+                status: "Outside",
+                locked: false,
+                checkinDistance: null
+            };
+
+            state.outpasses.unshift(pass);
+            if (purpEl) purpEl.value = "";
+            appendAudit(`Gate Pass ${pass.id} Issued`, `Destination: ${pass.destination}`, "allow");
+            saveState();
+            renderProfileCard();
+            renderOutpassTab();
+            renderWardenDashboard();
+            renderSecurityTab();
+            showToast(`Gate Pass ${pass.id} issued for ${pass.destination}.`, "success");
+        }
+
+        function handleCheckInOutpass(passId) {
+            const pass = state.outpasses.find(p => p.id === passId);
+            if (!pass) return;
+            if (pass.ownerUid !== state.session.uid && state.session.role !== "warden") {
+                showToast("Access Denied: You can only close your own Gate Pass.", "error");
+                return;
+            }
+            if (pass.locked || pass.status === "Returned") {
+                showToast("Gate Pass is already returned and locked.", "warning");
+                return;
+            }
+            if (!isInsideGeofence()) {
+                appendAudit(`Blocked Return Check-In for ${passId}`, `Distance: ${state.distanceMeters}m (outside 150m)`, "deny");
+                saveState();
+                renderSecurityTab();
+                showToast(`Return check-in blocked (${state.distanceMeters}m away). Return within 150m of the hostel first.`, "error");
+                return;
+            }
+
+            pass.status = "Returned";
+            pass.locked = true;
+            pass.actualReturn = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            pass.checkinDistance = `${state.distanceMeters}m`;
+
+            appendAudit(`Gate Pass ${pass.id} Returned & Locked`, `GPS: ${pass.checkinDistance} at ${pass.actualReturn}`, "allow");
+            saveState();
+            renderProfileCard();
+            renderOutpassTab();
+            renderWardenDashboard();
+            renderSecurityTab();
+            showToast(`Return verified (${pass.checkinDistance}). Gate Pass ${pass.id} closed & locked.`, "success");
+        }
+
+        function renderOutpassTab() {
+            const myPasses = state.outpasses.filter(p => p.ownerUid === state.session.uid || state.session.role === "warden");
+            const active = myPasses.find(p => p.status === "Outside");
+            const activeBox = byId("active-outpass-box");
+
+            if (activeBox) {
+                if (active) {
+                    const canCheckIn = isInsideGeofence();
+                    activeBox.innerHTML = `
+                        <div style="padding:14px; border-radius:14px; background:var(--amber-light); border:1px solid #f59e0b;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <strong style="font-size:14px; color:#78350f;">Active Gate Pass: ${active.id}</strong>
+                                <span class="chip chip-amber">Outside</span>
+                            </div>
+                            <p style="margin:6px 0 10px; font-size:12px; color:#451a03;">
+                                Destination: <strong>${active.destination}</strong> • Out: ${active.outTime} • Expected Return: ${active.expectedReturn}
+                            </p>
+                            <button type="button" class="btn btn-emerald" style="width:100%;" ${canCheckIn ? "" : "disabled"} onclick="handleCheckInOutpass('${active.id}')">
+                                ${canCheckIn ? "Geofenced Return Check-In (Close Pass)" : `Outside 150m (${state.distanceMeters}m) — Move Closer to Check In`}
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    activeBox.innerHTML = "";
+                }
+            }
+
+            setHtml("outpass-history-list", myPasses.map(p => `
+                <div class="log-item">
+                    <div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <strong style="font-size:13px;">${p.id} — ${p.destination}</strong>
+                            ${p.locked ? '<span class="chip chip-slate">Locked</span>' : ""}
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted);">${p.purpose} • Out ${p.outTime} ${p.actualReturn ? `• Returned ${p.actualReturn} (${p.checkinDistance})` : ""}</div>
+                    </div>
+                    <span class="chip ${p.status === "Returned" ? "chip-emerald" : "chip-amber"}">${p.status}</span>
+                </div>
+            `).join(""));
+        }
+
+        function initDefaultDates() {
+            const fromEl = byId("leave-from");
+            const toEl = byId("leave-to");
+            if (fromEl && !fromEl.value) fromEl.value = "2026-12-02";
+            if (toEl && !toEl.value) toEl.value = "2026-12-04";
+            updateLeaveRebateEstimate();
+        }
+
+        function computeLeaveDays(fromStr, toStr) {
+            if (!fromStr || !toStr) return 1;
+            const start = new Date(fromStr + "T00:00:00");
+            const end = new Date(toStr + "T00:00:00");
+            if (isNaN(start.getTime()) || isNaN(end.getTime()) || end < start) return 1;
+            return Math.floor((end - start) / (1000 * 60 * 60 * 24)) + 1;
+        }
+
+        function updateLeaveRebateEstimate() {
+            const fromEl = byId("leave-from");
+            const toEl = byId("leave-to");
+            const days = computeLeaveDays(fromEl ? fromEl.value : "", toEl ? toEl.value : "");
+            const est = days * DAILY_FULL_MEAL_RATE;
+            setText(
+                "leave-rebate-preview",
+                `Duration: ${days} ${days === 1 ? "Day" : "Days"} • Estimated Mess Rebate: ₹${est.toLocaleString("en-IN")} (₹180/day full meal rate)`
+            );
+        }
+
+        function handleCreateHomeLeave(e) {
+            if (e) e.preventDefault();
+            const fromDate = byId("leave-from").value;
+            const toDate = byId("leave-to").value;
+            if (new Date(toDate + "T00:00:00") < new Date(fromDate + "T00:00:00")) {
+                showToast("Return date cannot be earlier than Leave From date.", "error");
+                return;
+            }
+            const days = computeLeaveDays(fromDate, toDate);
+            const rebateEst = days * DAILY_FULL_MEAL_RATE;
+
+            const leave = {
+                id: "HL-" + Math.floor(215 + Math.random() * 700),
+                ownerUid: state.session.uid,
+                studentName: state.session.name,
+                room: state.session.rollNo === "2304045" ? "102" : "204",
+                rollNo: state.session.rollNo,
+                fromDate,
+                toDate,
+                days,
+                rebateEst,
+                address: byId("leave-address").value.trim(),
+                parentName: byId("leave-parent").value.trim(),
+                parentPhone: byId("leave-phone").value.trim(),
+                reason: byId("leave-reason").value.trim(),
+                status: "Pending",
+                reviewedBy: null
+            };
+
+            state.homeLeaves.unshift(leave);
+            byId("leave-reason").value = "";
+            appendAudit(`Home Leave ${leave.id} Submitted (Pending)`, `${fromDate} → ${toDate} (${days}d, ₹${rebateEst} rebate est.)`, "allow");
+            saveState();
+            renderHomeLeaveTab();
+            renderWardenDashboard();
+            renderSecurityTab();
+            showToast(`Home Leave ${leave.id} submitted as Pending for Warden approval.`, "success");
+        }
+
+        function renderHomeLeaveTab() {
+            const rows = state.homeLeaves.filter(l => l.ownerUid === state.session.uid || state.session.role === "warden");
+            setHtml("student-leave-tbody", rows.map(l => {
+                const chipClass = l.status === "Approved" ? "chip-emerald" : l.status === "Rejected" ? "chip-rose" : "chip-amber";
+                return `
+                    <tr>
+                        <td><strong>${l.id}</strong><div style="font-size:11px; color:var(--text-muted);">${l.reason}</div></td>
+                        <td class="font-mono" style="font-size:12px;">${l.fromDate} → ${l.toDate}<div style="font-size:11px; color:var(--text-muted);">${l.days}d</div></td>
+                        <td><strong>₹${l.rebateEst}</strong></td>
+                        <td><span class="chip ${chipClass}">${l.status}</span>${l.reviewedBy ? `<div style="font-size:10px; color:var(--text-muted);">By ${l.reviewedBy}</div>` : ""}</td>
+                    </tr>
+                `;
+            }).join(""));
+        }
+
+        function handleCreateGrievance(e) {
+            if (e) e.preventDefault();
+            const type = byId("grv-type").value;
+            const severity = byId("grv-severity").value;
+            const subject = byId("grv-subject").value.trim();
+            const details = byId("grv-details").value.trim();
+            const prefix = type === "FIR Report" ? "FIR" : type === "Application" ? "APP" : "GRV";
+
+            const item = {
+                id: `${prefix}-${Math.floor(510 + Math.random() * 480)}`,
+                type,
+                severity,
+                ownerUid: state.session.uid,
+                studentName: state.session.name,
+                room: state.session.rollNo === "2304045" ? "102" : "204",
+                rollNo: state.session.rollNo,
+                subject,
+                details,
+                status: "Open",
+                wardenNote: "",
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + " • " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            };
+
+            state.grievances.unshift(item);
+            byId("grv-subject").value = "";
+            byId("grv-details").value = "";
+            appendAudit(`${type} ${item.id} Submitted`, `${subject} (${severity})`, "allow");
+            saveState();
+            renderStudentNoticesAndGrievances();
+            renderWardenGrievancesSection();
+            renderSecurityTab();
+            showToast(`${type} ${item.id} submitted to Warden Authority.`, "success");
+        }
+
+        function renderStudentNoticesAndGrievances() {
+            setText("student-notices-count", `${state.notices.length} Notices`);
+            setHtml("student-notices-list", state.notices.map(n => `
+                <div class="log-item" style="flex-direction:column; align-items:flex-start; background:${n.priority === "Urgent" ? "#fff1f2" : "var(--surface-alt)"}; border-color:${n.priority === "Urgent" ? "#fecdd3" : "var(--border)"};">
+                    <div style="display:flex; flex-wrap:wrap; justify-content:space-between; width:100%; gap:8px; align-items:center;">
+                        <strong style="font-size:14px;">${n.title}</strong>
+                        <div style="display:flex; gap:6px;">
+                            <span class="chip ${n.priority === "Urgent" ? "chip-rose" : "chip-navy"}">${n.priority}</span>
+                            <span class="chip chip-slate">${n.category}</span>
+                        </div>
+                    </div>
+                    <p style="margin:6px 0; font-size:12px; color:#334155;">${n.body}</p>
+                    <div style="font-size:11px; color:var(--text-muted);">${n.postedBy} • ${n.date}</div>
+                </div>
+            `).join(""));
+
+            const mine = state.grievances.filter(g => g.ownerUid === state.session.uid || state.session.role === "warden");
+            if (mine.length === 0) {
+                setHtml("student-grievances-list", `<div class="log-item"><span style="font-size:12px; color:var(--text-muted);">No FIRs, grievances, or applications submitted yet.</span></div>`);
+                return;
+            }
+            setHtml("student-grievances-list", mine.map(g => {
+                const stCls = g.status === "Action Taken / Resolved" ? "chip-emerald" : g.status === "Under Review" ? "chip-amber" : "chip-rose";
+                return `
+                    <div class="log-item" style="flex-direction:column; align-items:flex-start;">
+                        <div style="display:flex; justify-content:space-between; width:100%; gap:8px; align-items:center;">
+                            <strong style="font-size:13px;">${g.id} • ${g.subject}</strong>
+                            <span class="chip ${stCls}">${g.status}</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${g.type} • ${g.severity} • ${g.date}</div>
+                        <p style="margin:6px 0 0; font-size:12px; color:#334155;">${g.details}</p>
+                        ${g.wardenNote ? `<div style="margin-top:6px; padding:8px 10px; border-radius:8px; background:#eff6ff; border:1px solid #bfdbfe; width:100%; font-size:11px; color:#1e3a8a;"><strong>Warden Action Note:</strong> ${g.wardenNote}</div>` : ""}
+                    </div>
+                `;
+            }).join(""));
+        }
+
+        function renderSecurityTab() {
+            setText("security-session-badge", `Active: ${state.session.name} (${state.session.role})`);
+            setText("audit-count-chip", `${state.auditLogs.length} Events`);
+
+            const rules = [
+                {
+                    title: "1. Row Ownership Isolation",
+                    desc: "Student views filter records by authenticated ownerUid so residents only read/manage their own logs."
+                },
+                {
+                    title: "2. Immutable Roll Call & Mess Records",
+                    desc: "Once attendance, a meal check-in (₹45/₹70/₹65), or a returned pass is locked, historical edits are blocked."
+                },
+                {
+                    title: "3. Warden-Only Leave & Case Decisions",
+                    desc: "Student leave requests start as Pending; only a verified Warden session can approve/reject leaves or update FIR/grievance status."
+                },
+                {
+                    title: "4. 150m Hostel Geofence Enforcement",
+                    desc: "Attendance, meal check-ins, out-pass issuance, and return check-ins validate Haversine distance against Bibi Bhani Girls Hostel."
+                }
+            ];
+
+            setHtml("security-rules-grid", rules.map(r => `
+                <div class="log-item" style="flex-direction:column; align-items:flex-start;">
+                    <strong style="font-size:13px;">${r.title}</strong>
+                    <span style="font-size:12px; color:var(--text-muted); margin-top:4px;">${r.desc}</span>
+                </div>
+            `).join(""));
+
+            setHtml("audit-log-list", state.auditLogs.map(a => {
+                const cls = a.severity === "deny" ? "chip-rose" : a.severity === "warn" ? "chip-amber" : a.severity === "info" ? "chip-indigo" : "chip-emerald";
+                return `
+                    <div class="log-item">
+                        <div>
+                            <strong style="font-size:12px;">${a.event}</strong>
+                            <div style="font-size:11px; color:var(--text-muted);">${a.actor} • ${a.meta}</div>
+                        </div>
+                        <span class="chip ${cls}">${a.severity.toUpperCase()}</span>
+                    </div>
+                `;
+            }).join(""));
+        }
+
+        // =====================================================================
+        // WARDEN DASHBOARD (5 DEDICATED SECTIONS)
+        // =====================================================================
+        function switchWardenSection(sec) {
+            const secs = ["attendance", "leaves", "mess", "notices", "grievances"];
+            const validSec = secs.includes(sec) ? sec : "attendance";
+            state.wardenSection = validSec;
+
+            secs.forEach(s => {
+                const panel = byId(`wsec-${s}`);
+                const btn = byId(`wtab-${s}`);
+                if (panel) panel.classList.toggle("hidden", s !== validSec);
+                if (btn) btn.classList.toggle("active", s === validSec);
+            });
+            saveState();
+        }
+
+        function handleWardenDecision(leaveId, decision) {
+            if (state.session.role !== "warden") {
+                appendAudit(`Blocked Unauthorized Leave ${decision}`, `Attempted by ${state.session.name}`, "deny");
+                saveState();
+                renderSecurityTab();
+                showToast("Permission Denied: Only a signed-in Warden can approve or reject leave.", "error");
+                return;
+            }
+            const leave = state.homeLeaves.find(l => l.id === leaveId);
+            if (!leave) return;
+            leave.status = decision;
+            leave.reviewedBy = state.session.name;
+
+            appendAudit(`Warden ${decision} Home Leave ${leaveId}`, `${leave.studentName} (${leave.fromDate} → ${leave.toDate})`, "allow");
+            saveState();
+            renderHomeLeaveTab();
+            renderWardenDashboard();
+            renderSecurityTab();
+            showToast(`Home Leave ${leaveId} marked as ${decision}.`, "success");
+        }
+
+        function handlePublishNotice(e) {
+            if (e) e.preventDefault();
+            if (state.session.role !== "warden") {
+                showToast("Permission Denied: Only an authenticated Warden can publish authority notices.", "error");
+                return;
+            }
+            const notice = {
+                id: "NTC-" + Math.floor(110 + Math.random() * 880),
+                category: byId("notice-category").value,
+                priority: byId("notice-priority").value,
+                title: byId("notice-title").value.trim(),
+                body: byId("notice-body").value.trim(),
+                postedBy: `${state.session.name} (Warden)`,
+                date: new Date().toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) + " • " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+            };
+            state.notices.unshift(notice);
+            byId("notice-title").value = "";
+            byId("notice-body").value = "";
+            appendAudit(`Published Authority Notice ${notice.id}`, `${notice.title} (${notice.priority})`, "allow");
+            saveState();
+            renderStudentNoticesAndGrievances();
+            renderWardenNoticesSection();
+            renderSecurityTab();
+            showToast(`Official notice ${notice.id} published to hostel residents.`, "success");
+        }
+
+        function toggleNoticePriority(noticeId) {
+            if (state.session.role !== "warden") return;
+            const n = state.notices.find(item => item.id === noticeId);
+            if (!n) return;
+            n.priority = n.priority === "Urgent" ? "Standard" : "Urgent";
+            saveState();
+            renderStudentNoticesAndGrievances();
+            renderWardenNoticesSection();
+        }
+
+        function deleteNotice(noticeId) {
+            if (state.session.role !== "warden") return;
+            state.notices = state.notices.filter(item => item.id !== noticeId);
+            appendAudit(`Removed Authority Notice ${noticeId}`, "Removed by Warden", "warn");
+            saveState();
+            renderStudentNoticesAndGrievances();
+            renderWardenNoticesSection();
+            renderSecurityTab();
+            showToast(`Notice ${noticeId} removed.`, "warning");
+        }
+
+        function updateGrievanceStatus(grvId, newStatus) {
+            if (state.session.role !== "warden") {
+                showToast("Permission Denied: Only an authenticated Warden can update grievance/FIR status.", "error");
+                return;
+            }
+            const g = state.grievances.find(item => item.id === grvId);
+            if (!g) return;
+            const noteInput = byId(`grv-note-${grvId}`);
+            if (noteInput && noteInput.value.trim()) {
+                g.wardenNote = noteInput.value.trim();
+            }
+            g.status = newStatus;
+            appendAudit(`Updated ${g.type} ${grvId} → ${newStatus}`, `Subject: ${g.subject}`, "allow");
+            saveState();
+            renderStudentNoticesAndGrievances();
+            renderWardenGrievancesSection();
+            renderSecurityTab();
+            showToast(`${grvId} marked as "${newStatus}".`, "success");
+        }
+
+        function renderWardenNoticesSection() {
+            const box = byId("warden-notices-list");
+            if (!box) return;
+            if (state.notices.length === 0) {
+                box.innerHTML = `<div class="log-item"><span style="font-size:12px; color:var(--text-muted);">No published notices.</span></div>`;
+                return;
+            }
+            box.innerHTML = state.notices.map(n => `
+                <div class="log-item" style="flex-direction:column; align-items:flex-start; background:#ffffff;">
+                    <div style="display:flex; justify-content:space-between; width:100%; gap:8px; align-items:center;">
+                        <strong style="font-size:13px;">${n.id} • ${n.title}</strong>
+                        <span class="chip ${n.priority === "Urgent" ? "chip-rose" : "chip-navy"}">${n.priority}</span>
+                    </div>
+                    <p style="margin:6px 0; font-size:12px; color:#334155;">${n.body}</p>
+                    <div style="display:flex; justify-content:space-between; align-items:center; width:100%; gap:8px; flex-wrap:wrap;">
+                        <span style="font-size:11px; color:var(--text-muted);">${n.category} • ${n.date}</span>
+                        <div style="display:flex; gap:6px;">
+                            <button type="button" class="btn btn-outline" style="padding:5px 10px; font-size:11px;" onclick="toggleNoticePriority('${n.id}')">Toggle Urgent</button>
+                            <button type="button" class="btn btn-rose" style="padding:5px 10px; font-size:11px;" onclick="deleteNotice('${n.id}')">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderWardenGrievancesSection() {
+            const box = byId("warden-grievances-list");
+            if (!box) return;
+            const filterEl = byId("warden-grv-filter");
+            const filterVal = filterEl ? filterEl.value : "ALL";
+            const items = filterVal === "ALL" ? state.grievances : state.grievances.filter(g => g.type === filterVal);
+
+            if (items.length === 0) {
+                box.innerHTML = `<div class="log-item"><span style="font-size:12px; color:var(--text-muted);">No records match this filter.</span></div>`;
+                return;
+            }
+
+            box.innerHTML = items.map(g => {
+                const typeChip = g.type === "FIR Report" ? "chip-rose" : g.type === "Grievance" ? "chip-amber" : "chip-navy";
+                const stChip = g.status === "Action Taken / Resolved" ? "chip-emerald" : g.status === "Under Review" ? "chip-amber" : "chip-rose";
+                return `
+                    <div class="log-item" style="flex-direction:column; align-items:flex-start; background:#ffffff; gap:8px;">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; width:100%; gap:8px; align-items:center;">
+                            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                                <strong style="font-size:14px;">${g.id} — ${g.subject}</strong>
+                                <span class="chip ${typeChip}">${g.type}</span>
+                                <span class="chip chip-slate">${g.severity}</span>
+                            </div>
+                            <span class="chip ${stChip}">${g.status}</span>
+                        </div>
+                        <div style="font-size:11px; color:var(--text-muted);">
+                            Submitted by <strong>${g.studentName}</strong> (Room ${g.room}, Roll ${g.rollNo}) • ${g.date}
+                        </div>
+                        <p style="margin:0; font-size:12px; color:#334155;">${g.details}</p>
+                        <div style="display:flex; flex-wrap:wrap; gap:8px; width:100%; align-items:center; margin-top:2px;">
+                            <input id="grv-note-${g.id}" type="text" class="form-input" style="flex:1; min-width:220px; padding:8px 10px; font-size:12px;" value="${g.wardenNote || ""}" placeholder="Add Warden action / investigation note..." />
+                            <button type="button" class="btn btn-outline" style="padding:7px 11px; font-size:11px;" onclick="updateGrievanceStatus('${g.id}', 'Under Review')">Under Review</button>
+                            <button type="button" class="btn btn-emerald" style="padding:7px 11px; font-size:11px;" onclick="updateGrievanceStatus('${g.id}', 'Action Taken / Resolved')">Action Taken / Resolve</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderWardenDashboard() {
+            const pendingLeaves = state.homeLeaves.filter(l => l.status === "Pending");
+            const reviewedLeaves = state.homeLeaves.filter(l => l.status !== "Pending");
+            const activeOutpasses = state.outpasses.filter(p => p.status === "Outside");
+
+            setText("warden-pending-badge", String(pendingLeaves.length));
+            setText("w-leaves-pending-chip", `${pendingLeaves.length} Pending`);
+
+            const guardCard = byId("warden-guard-card");
+            const consoleBody = byId("warden-console-body");
+            const isWarden = state.session.role === "warden";
+            if (guardCard) guardCard.classList.toggle("hidden", isWarden);
+            if (consoleBody) consoleBody.classList.toggle("hidden", !isWarden);
+
+            // Section 1: Attendance & Gate
+            const presentCount = state.attendanceHistory.length + (state.todayAttendance.marked ? 1 : 0);
+            setText("w-att-present", String(presentCount));
+            setText("w-att-out", String(activeOutpasses.length));
+            setText("w-att-leaves", `${state.homeLeaves.filter(l => l.status === "Approved").length} Appr / ${pendingLeaves.length} Pend`);
+
+            setHtml("warden-attendance-list", state.attendanceHistory.map(a => `
+                <div class="log-item">
+                    <div>
+                        <strong style="font-size:12px;">${a.id} (${a.ownerUid}) — ${a.status}</strong>
+                        <div style="font-size:11px; color:var(--text-muted);">${a.date} at ${a.time} • ${a.distance} • <span class="font-mono">${a.coords}</span></div>
+                    </div>
+                    <span class="chip chip-emerald">Locked</span>
+                </div>
+            `).join(""));
+
+            setHtml("warden-gate-list", state.outpasses.map(p => `
+                <div class="log-item">
+                    <div>
+                        <strong style="font-size:12px;">${p.studentName} (${p.id}) — ${p.status}</strong>
+                        <div style="font-size:11px; color:var(--text-muted);">${p.destination} • Out ${p.outTime} ${p.actualReturn ? `• Returned ${p.actualReturn} (${p.checkinDistance})` : ""}</div>
+                    </div>
+                    <span class="chip ${p.status === "Returned" ? "chip-emerald" : "chip-amber"}">${p.status}</span>
+                </div>
+            `).join(""));
+
+            // Section 2: Leaves
+            const leavesBox = byId("warden-leaves-list");
+            if (leavesBox) {
+                if (pendingLeaves.length === 0) {
+                    leavesBox.innerHTML = `<div class="log-item"><span style="font-size:12px; color:var(--text-muted);">No pending Home Leave applications right now.</span></div>`;
+                } else {
+                    leavesBox.innerHTML = pendingLeaves.map(l => `
+                        <div class="log-item" style="flex-wrap:wrap; background:#ffffff;">
+                            <div>
+                                <strong style="font-size:14px;">${l.id} • ${l.studentName} (Room ${l.room}, Roll ${l.rollNo})</strong>
+                                <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
+                                    Dates: <strong>${l.fromDate} → ${l.toDate}</strong> (${l.days}d • Est. Rebate ₹${l.rebateEst}) • Reason: ${l.reason}
+                                </div>
+                                <div style="font-size:11px; color:var(--text-muted);">Parent: ${l.parentName} (${l.parentPhone}) • ${l.address}</div>
+                            </div>
+                            <div style="display:flex; gap:8px;">
+                                <button type="button" class="btn btn-emerald" onclick="handleWardenDecision('${l.id}', 'Approved')">Approve</button>
+                                <button type="button" class="btn btn-rose" onclick="handleWardenDecision('${l.id}', 'Rejected')">Reject</button>
+                            </div>
+                        </div>
+                    `).join("");
+                }
+            }
+
+            setHtml("warden-leaves-history-tbody", reviewedLeaves.map(l => {
+                const cls = l.status === "Approved" ? "chip-emerald" : "chip-rose";
+                return `
+                    <tr>
+                        <td><strong>${l.id}</strong> • ${l.studentName} (Rm ${l.room})</td>
+                        <td class="font-mono" style="font-size:12px;">${l.fromDate} → ${l.toDate} (${l.days}d)</td>
+                        <td><strong>₹${l.rebateEst}</strong></td>
+                        <td><span class="chip ${cls}">${l.status}</span><div style="font-size:10px; color:var(--text-muted);">${l.reviewedBy || "Warden"}</div></td>
+                    </tr>
+                `;
+            }).join(""));
+
+            // Section 3: Mess & Billing
+            let bServed = 0, lServed = 0, dServed = 0, todayMealsRevenue = 0;
+            Object.values(state.messByStudent).forEach(m => {
+                if (m.today.breakfast.marked) { bServed++; todayMealsRevenue += 45; }
+                if (m.today.lunch.marked) { lServed++; todayMealsRevenue += 70; }
+                if (m.today.dinner.marked) { dServed++; todayMealsRevenue += 65; }
+            });
+            const todayMealsCount = bServed + lServed + dServed;
+            setText("w-mess-b-count", String(bServed));
+            setText("w-mess-l-count", String(lServed));
+            setText("w-mess-d-count", String(dServed));
+            setText("w-kpi-meals", `${todayMealsCount} meals marked today`);
+            setText("w-kpi-mess-rev", `₹${todayMealsRevenue}`);
+
+            const studentsList = [
+                { uid: "stu_2304112", name: "Simranpreet Kaur (Rm 204)" },
+                { uid: "stu_2304045", name: "Jasleen Kaur (Rm 102)" }
+            ];
+            setHtml("warden-mess-tbody", studentsList.map(s => {
+                const m = state.messByStudent[s.uid];
+                const b = m.priorMeals.breakfast + (m.today.breakfast.marked ? 1 : 0);
+                const l = m.priorMeals.lunch + (m.today.lunch.marked ? 1 : 0);
+                const d = m.priorMeals.dinner + (m.today.dinner.marked ? 1 : 0);
+                const total = (b * 45) + (l * 70) + (d * 65) + ESTABLISHMENT_FEE;
+                return `
+                    <tr>
+                        <td><strong>${s.name}</strong></td>
+                        <td class="font-mono">${b}B / ${l}L / ${d}D</td>
+                        <td><strong>₹${total.toLocaleString("en-IN")}</strong></td>
+                    </tr>
+                `;
+            }).join(""));
+
+            // Section 4 & 5: Notices and FIR/Grievances/Applications
+            renderWardenNoticesSection();
+            renderWardenGrievancesSection();
+            switchWardenSection(state.wardenSection || "attendance");
+        }
+
+        // =====================================================================
+        // PWA REGISTRATION, LIVE CLOCK & BOOTSTRAP
+        // =====================================================================
+        function registerPWA() {
+            try {
+                const manifest = {
+                    name: "BBGH Hostel App — BBSBEC",
+                    short_name: "BBGH Hostel",
+                    start_url: ".",
+                    display: "standalone",
+                    background_color: "#f1f5f9",
+                    theme_color: "#0f294a"
+                };
+                const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+                const link = document.createElement("link");
+                link.rel = "manifest";
+                link.href = URL.createObjectURL(blob);
+                document.head.appendChild(link);
+
+                if ("serviceWorker" in navigator) {
+                    const swCode = `
+                        self.addEventListener('install', e => self.skipWaiting());
+                        self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+                        self.addEventListener('fetch', e => {});
+                    `;
+                    const swBlob = new Blob([swCode], { type: "application/javascript" });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+                }
+            } catch (err) {}
+        }
+
+        function startClock() {
+            const tick = () => {
+                setText("metric-clock", new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+            };
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function renderAll() {
+            try {
+                renderGeofenceBanner();
+                renderProfileCard();
+                renderAttendanceCard();
+                renderMessTab();
+                renderOutpassTab();
+                renderHomeLeaveTab();
+                renderStudentNoticesAndGrievances();
+                renderSecurityTab();
+                renderWardenDashboard();
+                switchStudentTab(state.studentTab || "attendance");
+            } catch (err) {
+                showToast("Recovered safely from a rendering issue.", "warning");
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            try {
+                loadState();
+                registerPWA();
+                initDefaultDates();
+                startClock();
+                renderAll();
+                switchPortalView(state.portalView || "student");
+            } catch (err) {
+                state = createDefaultState();
+                renderAll();
+            }
+        });
+    </script>
+</body>
+</html>
